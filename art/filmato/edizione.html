@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>P.I.T.I.O · La traversata</title>
+<style>
+@font-face{font-family:Anton;src:url('Video/anton.woff2') format('woff2');font-weight:400}
+@font-face{font-family:Barlow;src:url('Video/barlow-condensed.woff2') format('woff2');font-weight:700}
+:root{color-scheme:dark;--cream:#fff1cc;--orange:#ff8148;--sea:#68ebd8;--line:#34485d;--ink:#071427}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(94%,1340px);background:#081528;color:var(--cream);font:700 19px/1.26 Barlow,system-ui,sans-serif}
+button,a{-webkit-tap-highlight-color:transparent;cursor:pointer;color:inherit;text-decoration:none}
+button{border:0;font:inherit;background:none}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+svg{display:block;width:22px;height:22px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,p{margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 2px 21px;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:20px}
+.logo{font:400 44px/1 Anton,sans-serif;letter-spacing:1px;transform:rotate(-4deg) skew(-7deg);text-shadow:0 3px #ab7042,1px 5px #030a13}
+.logo i{font-style:normal;color:var(--orange)}
+.brand small{display:block;letter-spacing:.08em;text-transform:uppercase;font-size:13px;line-height:1.16;color:#b8cfda}
+nav{display:flex;align-items:center;gap:22px}
+.action,.secondary,.qr{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px}
+.action{transform:skew(-6deg);font:400 19px/1.1 Anton,sans-serif;padding:0 25px;background:var(--orange);color:var(--ink);text-transform:uppercase;box-shadow:0 3px #9a462c}
+.action:hover{background:#ffad6e}
+.qr{color:var(--sea)}.secondary:hover,.qr:hover{color:white}
+main{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(292px,1fr);align-items:start;gap:clamp(20px,3vw,40px);margin:29px 0}
+section{min-width:0}
+.screen{position:relative;background:#030811;display:grid;place-items:center;aspect-ratio:16/9}
+video{width:100%;height:100%;position:absolute;object-fit:contain;display:block}
+.cover{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#07142712,#07142722)}
+.cover span{display:grid;place-items:center;background:var(--cream);width:clamp(49px,6.6vw,78px);aspect-ratio:1;border-radius:50%;box-shadow:0 4px 0 #0006,0 6px 26px #08152877;color:var(--ink)}
+.cover:hover span{background:var(--orange)}
+.cover svg{width:46%;height:46%;fill:currentColor;stroke:none;translate:5% 0}
+[hidden]{display:none!important}
+.meta{margin:21px 0 7px;text-transform:uppercase;font-size:15px;letter-spacing:.12em;color:var(--orange)}
+h1{font:400 clamp(29px,3.8vw,52px)/1.16 Anton,sans-serif;transform:skew(-5deg);text-transform:uppercase;padding-left:2px}
+#caption{color:#bfd2e2;font-size:18px;margin-top:12px;max-width:65ch}
+h2{display:flex;align-items:center;justify-content:space-between;color:var(--sea);font-size:16px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 9px}
+h2 b{color:#a7becd;font-size:.88em}
+.track{display:flex;align-items:center;gap:13px;border-top:1px solid var(--line);padding:11px 6px 11px 10px;min-height:76px}
+.track:last-child{border-bottom:1px solid var(--line)}
+.track[aria-current]{background:linear-gradient(106deg,#19414d,#11263b);box-shadow:inset 3px 0 var(--sea)}
+.track:hover{background:#1b344c}
+.track span{font-size:18px;line-height:1.15}
+.track small{display:block;font-size:14px;color:#a6becf;margin-top:4px;line-height:1.1}
+.track[aria-current] small{color:var(--sea)}
+.track img{display:block;object-fit:cover;width:40%;aspect-ratio:2;background:#050a12}
+.gallery{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 10px;color:var(--sea);border-bottom:1px solid var(--line)}
+.gallery span{display:flex;align-items:center;gap:9px}
+.gallery:hover{background:#12333e}
+footer{border-top:1px solid var(--line);display:flex;align-items:start;justify-content:space-between;gap:32px;padding:20px 0 34px}
+.route{flex:1;display:grid;grid-template-columns:1fr .65fr .9fr;gap:8px;white-space:nowrap;max-width:615px}
+.route div{font-size:17px}
+.route time{display:flex;font-size:23px;color:var(--orange);align-items:center;gap:14px;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.route div:not(:last-child) time::after{content:'';flex:1;border-top:1px dashed #567086;margin-right:6px}
+footer p{font-size:16px;max-width:44ch;color:#a9c2d5}
+footer strong{color:var(--cream)}
+dialog{background:var(--ink);border:1px solid var(--line);padding:8px;max-height:97dvh;max-width:95vw}
+dialog::backdrop{background:#020a17de}
+dialog img{width:auto;display:block;max-height:calc(95dvh - 66px);max-width:100%}
+dialog button{display:flex;justify-content:space-between;width:100%;align-items:center;min-height:46px;color:var(--sea);padding:0 8px}
+@media(max-width:940px){
+ body{width:94%}header{padding-block:17px}.brand small{display:none}
+ main{grid-template-columns:1fr;gap:20px;margin-top:20px}
+ .list{display:grid;grid-template-columns:1fr 1fr;column-gap:13px}
+ footer{flex-direction:column;gap:20px}.route{width:100%;max-width:none}footer p{max-width:100%}
+ .meta{margin-top:16px}.screen{max-height:70dvh;max-width:100%;margin:auto}
+}
+@media(max-width:600px){
+ body{width:92%}.logo{font-size:34px}.secondary,.qr span{display:none}
+ nav{gap:11px}.qr{width:40px}.action{font-size:17px;padding-inline:16px}
+ h1{font-size:29px}#caption{font-size:16px}
+ .list{grid-template-columns:1fr}.track{padding-block:9px;min-height:68px}
+ .track img{width:34%}.route div{font-size:15px}
+ .route time{font-size:20px;gap:9px}footer{padding-bottom:36px}
+}
+@media(max-width:355px){.logo{font-size:27px}.action{padding:0 10px;font-size:16px}.route div{font-size:13px}}
+@media(max-height:480px) and (orientation:landscape){
+ main{margin:12px 0;gap:15px;grid-template-columns:minmax(0,1.9fr) minmax(195px,1fr)}
+ header{padding:6px 1px 8px}.logo{font-size:27px}.action{font-size:16px;padding:0 16px}
+ nav{gap:14px}.secondary,.qr span{display:none}.qr{width:42px}
+ .screen{max-height:66dvh}.list{grid-template-columns:1fr}
+ .track{min-height:52px;padding:6px;gap:8px}.track span{font-size:16px}
+ .track img{width:34%}.track small,.gallery,h2,#caption{font-size:14px}
+ .meta{font-size:13px;margin:12px 0 5px}h1{font-size:24px}
+}
+@media(prefers-reduced-motion:no-preference){a,button,.cover span{transition:background-color .15s,color .15s}}
+
+.filebar{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid var(--line);margin-top:21px;padding:4px 0}
+.filebar a,.filebar button{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:var(--sea);font-size:17px}
+.filebar svg{width:18px;height:18px}.filebar a:hover,.filebar button:hover{color:white}
+.screen.vertical{aspect-ratio:9/16;width:min(100%,36dvh);max-height:64dvh;margin:0 auto}
+.track.tall img{object-position:center 32%}
+@media(min-width:941px),(max-height:480px) and (orientation:landscape){
+ section{position:sticky;top:14px}.screen{max-height:68dvh;margin:auto}
+}
+@media(max-height:480px) and (orientation:landscape){
+ section{top:6px}.filebar{margin-top:8px}.filebar a,.filebar button{font-size:14px}
+ .screen{max-height:62dvh}
+}
+@media(max-width:355px){.filebar a,.filebar button{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">P<i>.</i>I<i>.</i>T<i>.</i>I<i>.</i>O</div>
+  <small>Plan of Illegal Transportation<br>and Importation Overseas</small></div>
+ <nav aria-label="Collegamenti">
+  <a class="secondary" href="Album.html">Schermate</a>
+  <a class="qr" id="open" href="PITIO-imbarco.png" aria-label="Mostra il QR del gioco"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v4M14 21h7"/></svg><span>Codice QR</span></a>
+  <a class="action" href="https://pitio-production.up.railway.app/" target="_blank" rel="noopener">Gioca online <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+ </nav>
+</header>
+<main>
+ <section aria-label="Riproduttore">
+  <div class="screen">
+   <video controls playsinline preload="none" src="Video/PITIO-Trailer.mp4" poster="Video/Trailer.png" aria-label="Trailer di lancio"></video>
+   <button class="cover" aria-label="Riproduci il filmato" hidden><span><svg viewBox="0 0 24 24"><path d="M4 2.5 22 12 4 21.5Z"/></svg></span></button>
+  </div>
+  <div aria-live="polite">
+   <div class="meta">01　/　Trailer di lancio</div>
+   <h1>Chi vuoi che se ne accorga?</h1>
+   <p id="caption">Una valigia, quindici pezzi e un cane con un debole per le arancine. La notte a bordo della Costanza I di Sicilia, fra scene di regia e azioni dal gioco.</p>
+  </div>
+  <div class="filebar">
+   <a id="openMovie" href="Video/PITIO-Trailer.mp4" target="_blank" rel="noopener">Apri il file MP4 <svg viewBox="0 0 24 24"><path d="M15 4h5v5M10 14 20 4M19 13v6H5V5h6"/></svg></a>
+   <button id="nextMovie">Successivo <svg viewBox="0 0 24 24"><path d="M7 5l8 7-8 7m12-14v14"/></svg></button>
+  </div>
+ </section>
+ <aside>
+  <h2>La traversata <b>10 filmati</b></h2>
+  <div class="list">
+   <a class="track" href="Video/PITIO-Trailer.mp4" aria-current="true"><img src="Video/Trailer.png" alt=""><span>Chi vuoi che se ne accorga?<small>Trailer di lancio　·　01:12</small></span></a>
+   <a class="track" href="Video/PITIO-prologo.mp4" data-title="Porto Empedocle, ore 22:58" data-caption="Kate chiede a Giuseppe cosa ci faccia il panetto nella sua valigia. Al controllo d’imbarco arriva Rex."><img src="Video/prologo.png" alt=""><span>Il sequestro<small>Prologo　·　01:00</small></span></a>
+   <a class="track" href="Video/PITIO-in-gioco.mp4" data-title="Caccia ai 15 pezzi" data-caption="Barbara attira le guardie, Giuseppe accende la termica, Miky parla di bitcoin e Kate porta il vassoio. C’è anche una porta che era meglio lasciare chiusa. Riprese da posizioni preparate."><img src="Video/in-gioco.png" alt=""><span>I quattro poteri<small>In gioco　·　01:14</small></span></a>
+   <a class="track" href="Video/PITIO-cooperativa.mp4" data-title="Quattro schermi, una squadra" data-caption="Quattro sessioni touch automatizzate nella stessa stanza locale. Quattro pezzi già raccolti, un sigillo a testa e il voto per lo sbarco. Il suono arriva dallo schermo di Giuseppe."><img src="Video/cooperativa.png" alt=""><span>Lo sbarco in quattro<small>Cooperativa　·　00:49</small></span></a>
+   <a class="track" href="Video/PITIO-Storie.mp4" data-title="Messaggi dalla cabina 07" data-caption="Un abito smarrito, una comanda da ricordare, un concerto improvvisato e una macchina fotografica. Quattro storie riprese da punti diversi della traversata."><img src="Video/Storie.png" alt=""><span>Storie di bordo<small>Incarichi　·　01:34</small></span></a>
+   <a class="track" href="Video/PITIO-Piazza-Brignone.mp4" data-title="Piazza Brignone" data-caption="La mattina dello sbarco, dalla rosa dei venti al capolinea. Una visita alla ricostruzione 3D di Lampedusa con i suoni della piazza."><img src="Video/Piazza-Brignone.png" alt=""><span>Lampedusa<small>Visita in 3D　·　01:07</small></span></a>
+   <a class="track tall" href="Video/PITIO-Trailer-verticale.mp4" data-title="Quindici pezzi in trenta secondi" data-caption="Il montaggio breve con inquadrature pensate per guardare lo schermo in verticale."><img src="Video/Trailer-verticale.png" alt=""><span>Il trailer da telefono<small>Verticale　·　00:30</small></span></a>
+   <a class="track" href="Video/PITIO-personaggi.mp4" data-title="Da vicino" data-caption="Come sono cambiati i volti della squadra, i vestiti e i gesti dei quattro protagonisti."><img src="Video/personaggi.png" alt=""><span>Il gruppo della 07<small>Personaggi　·　00:25</small></span></a>
+   <a class="track" href="Video/PITIO-Rex.mp4" data-title="Le zampe di Rex" data-caption="Il fiuto della pattuglia, al passo e di corsa. Una prova di animazione del cane del traghetto."><img src="Video/Rex.png" alt=""><span>Il cane di bordo<small>Animazione　·　00:13</small></span></a>
+   <a class="track" href="Video/PITIO-Clienti.mp4" data-title="Le voci della piazza" data-caption="Salvo Loco, Sergio, La chiwawa, Pepè, Il Nano e Il custanchiolo si presentano. Personaggi di fantasia, con voci sintetiche originali."><img src="Video/Clienti.png" alt=""><span>Sei facce a Lampedusa<small>Incontri　·　00:34</small></span></a>
+  </div>
+  <a class="gallery" href="Album.html"><span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8" cy="9" r="1.7"/><path d="m3 17 4-4 3 3 5-6 6 7"/></svg>50 schermate</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+ </aside>
+</main>
+<footer>
+ <div class="route"><div><time>23:00</time>Porto Empedocle</div><div><time>06:30</time>Linosa</div><div><time>08:30</time>Lampedusa</div></div>
+ <p><strong>Cooperativa da 2 a 4 giocatori</strong><br>Apri il gioco online, scegli Cooperativa e tocca Crea stanza. Condividi il link o il QR della stanza.</p>
+</footer>
+<dialog aria-label="Biglietto di imbarco">
+ <button aria-label="Chiudi codice QR">Chiudi <span>✕</span></button>
+ <img src="PITIO-imbarco.png" alt="Inquadra il codice QR per aprire il menu pubblico di P.I.T.I.O">
+</dialog>
+<script>
+const $=s=>document.querySelector(s),film=$('video'),cover=$('.cover'),qr=$('dialog')
+const tracks=[...document.querySelectorAll('.track')]
+tracks[0].dataset.title=$('h1').textContent
+tracks[0].dataset.caption=$('#caption').textContent
+function showPoster(){
+ film.controls=false
+ cover.hidden=false
+}
+showPoster()
+function run(){
+ film.controls=true
+ cover.hidden=true
+ film.play().catch(e=>{if(e.name!=='AbortError')showPoster()})
+}
+cover.onclick=run
+film.onplay=()=>cover.hidden=true
+film.onended=showPoster
+for(const [i,track] of tracks.entries()){
+ track.onclick=e=>{
+  if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return
+  e.preventDefault()
+  const changed=film.src!==track.href
+  if(changed){
+   film.pause()
+   $('.screen').classList.toggle('vertical',track.classList.contains('tall'))
+   $('#openMovie').href=track.href
+   film.setAttribute('aria-label',track.dataset.title)
+   film.poster=track.querySelector('img').src
+   film.src=track.href
+   for(const a of tracks)a.removeAttribute('aria-current')
+   track.setAttribute('aria-current','true')
+   $('.meta').textContent=String(i+1).padStart(2,'0')+'　/　'+track.querySelector('small').textContent.split('　')[0]
+   $('h1').textContent=track.dataset.title
+   $('#caption').textContent=track.dataset.caption
+  }
+  if(changed||film.paused||film.ended)run()
+  else film.pause()
+  if(innerWidth<=940||film.getBoundingClientRect().top<0)film.scrollIntoView({block:'center'})
+ }
+}
+$('#nextMovie').onclick=()=>{
+ const index=tracks.findIndex(t=>t.hasAttribute('aria-current'))
+ tracks[(index+1)%tracks.length].click()
+}
+if(qr.showModal){
+ $('#open').onclick=e=>{e.preventDefault();film.pause();qr.showModal()}
+ $('dialog button').onclick=()=>qr.close()
+ qr.onclick=e=>{if(e.target===qr)qr.close()}
+}
+</script>
+</body></html>

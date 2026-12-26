@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it" class="loading">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#091327"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>html{background:#091327}#boarding,#boarding img{display:block;position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}</style>
+<title>P.I.T.I.O — Plan of Illegal Transportation and Importation Overseas</title>
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="P.I.T.I.O">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Parti da Porto Empedocle con Barbara, Giuseppe, Miky e Kate. Una traversata notturna in 3D verso Lampedusa, in solitaria o in cooperativa.">
+</head>
+<body>
+<canvas id="screen"></canvas>
+<div id="passage" aria-hidden="true"></div>
+<main id="menu">
+ <picture id="boarding" aria-hidden="true">
+  <source media="(max-aspect-ratio:3/5)" srcset="/art/titolo-prua.webp">
+  <source media="(max-aspect-ratio:47/50)" srcset="/art/titolo-molo.webp">
+  <source media="(max-aspect-ratio:17/10)" srcset="/art/titolo-porto.webp">
+  <img src="/art/titolo-mare.webp" alt="" fetchpriority="high" draggable="false">
+ </picture>
+ <div class="vignette"></div>
+ <div id="brand">
+  <div class="crest"><i></i><span data-i="anchor"></span><i></i></div>
+  <h1 aria-label="P.I.T.I.O"><span>P<b>.</b>I<b>.</b>T<b>.</b>I<b>.</b>O</span></h1>
+  <div class="strap">Plan of Illegal Transportation<br>and Importation Overseas</div>
+ </div>
+ <div class="actions">
+  <button class="mainbtn" id="start" data-do="start" disabled><span data-i="play"></span><span id="startLabel">Imbarco…</span><em>❯❯</em></button>
+  <button id="multi" disabled data-do="online"><span data-i="group"></span>Cooperativa <b>2–4</b></button>
+  <div class="extras">
+  <button id="restart" data-do="new" hidden>Nuova partita</button>
+  <button id="guide" disabled data-do="help"><span data-i="help"></span>Come si gioca</button>
+  </div>
+ </div>
+ <footer><span data-i="ship"></span>Porto Empedocle<i></i>Linosa<i></i>Lampedusa</footer>
+</main>
+<div id="tools"><button id="sound" data-do="sound" aria-label="Audio" data-i="sound"></button><button id="full" aria-label="Schermo intero" data-do="full" data-i="full"></button></div>
+<div id="film" hidden><div id="where"></div><div id="lines"></div></div>
+<div id="hud" hidden></div>
+<div id="cameraApp"></div>
+<button id="lastTrade" hidden>Vai ai risultati　❯❯</button>
+<div id="overlay" hidden></div><div id="puzzle" hidden></div>
+<div id="teamVote" hidden></div>
+<button id="danger" data-do="close" hidden><span data-i="eye"></span> Allerta <b></b><span>Riprendi</span></button>
+<div id="snack" hidden></div>
+<div id="displayLost" hidden>
+ <div role="status"><span data-i="anchor"></span><strong>Ripristino della grafica</strong><p></p></div>
+ <button hidden id="reloadGame">Ricarica il gioco</button>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body></html>

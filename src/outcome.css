@@ -1,0 +1,267 @@
+/* Schermata di chiusura, con le stesse proporzioni del marchio del porto. */
+#overlay:has(>.results){
+ padding:max(9px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+ background:linear-gradient(116deg,#0213258c,#041026a8)
+}
+#overlay .panel.results{
+ display:block;width:min(458px,100%);max-height:100%;padding:0;
+ background:linear-gradient(128deg,#17344d 0%,#102139 48%,#09142b 95%);
+ border:0;border-top:4px solid var(--orange);border-radius:3px;
+ box-shadow:0 6px #050f20,0 16px 38px #000b;overflow-x:hidden;
+ color:var(--cream);font:700 16px/1.1 var(--cond);font-variant-numeric:tabular-nums
+}
+.ocBoard{
+ --oc-gap:clamp(8px,1.48vh,15px);--oc-pad:clamp(14px,4.6vw,23px);
+ --oc-line:#84bbc443;--oc-light:#d3e2e8;--oc-yellow:#ffca76;
+ display:grid;gap:var(--oc-gap);padding:var(--oc-pad);
+ grid-template-columns:minmax(0,1fr);isolation:isolate
+}
+.ocBoard dl,.ocBoard dd,.ocBoard figure{margin:0}
+.ocBoard svg{display:block;flex-shrink:0}
+.ocPoster{display:flex;flex-direction:column;min-width:0}
+.ocHeadline{position:relative;z-index:1;text-align:center;padding:0 0 var(--oc-gap)}
+.ocPlace{
+ display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+ font:700 clamp(13px,3.54vw,16px)/1.13 var(--cond);color:var(--oc-yellow);
+ letter-spacing:.075em;text-transform:uppercase
+}
+.ocPlace:before,.ocPlace:after{
+ content:"";height:4px;max-width:37px;flex:1;background:currentColor;
+ clip-path:polygon(0 60%,100% 0,97% 100%)
+}
+.ocPlace:after{transform:scaleX(-1)}
+#overlay .ocHeadline h2{
+ font:400 clamp(38px,12.74vw,58px)/1.04 var(--display);
+ transform:skew(-9deg) rotate(-1.5deg);color:var(--cream);
+ white-space:nowrap;margin:5px 0 6px;letter-spacing:-.012em;
+ -webkit-text-stroke:.048em #071327;paint-order:stroke fill;
+ text-shadow:.014em .055em #c79162,.04em .105em #061128
+}
+.ocHeadline em{font-style:normal;color:var(--orange);text-shadow:.014em .054em #af401f,.038em .104em #061128;position:relative}
+.ocHeadline em:before,.ocHeadline em:after{
+ content:"";position:absolute;right:-.412em;top:.016em;width:.395em;height:.478em;
+ transform:skew(7deg);background:#ffde9e;
+ clip-path:polygon(50% 0,61% 40%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 40%)
+}
+.ocHeadline em:after{width:.189em;height:.237em;top:.433em;right:-.54em;background:var(--cream)}
+.ocCrew{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;
+ isolation:isolate;overflow:hidden;flex:1 0 auto;min-height:clamp(126px,19vh,176px);
+ background:linear-gradient(167deg,#316783 5%,#ef9275 43%,#fdb872 58%,#18304b 75%);
+ border-block:1px solid #ffc68065;box-shadow:0 3px #081529ae
+}
+.ocHorizon{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.ocCrew:after{
+ content:"";position:absolute;inset:0 0 23px;pointer-events:none;
+ background:repeating-linear-gradient(0deg,#07152a0e,#07152a0e 1px,transparent 1px,transparent 3px)
+}
+.ocMember{
+ position:relative;display:flex;justify-content:center;align-items:end;
+ min-width:0;--accent:#7af4dd
+}
+.ocMember:nth-of-type(2){--accent:#ffa275}
+.ocMember:nth-of-type(3){--accent:#a7cdff}
+.ocMember:nth-of-type(4){--accent:#ebb6ff}
+.ocMember img{
+ position:absolute;bottom:22px;left:-13%;width:126%;height:calc(100% - 25px);
+ object-fit:contain;object-position:50% 100%;filter:drop-shadow(3px 1px #0f17276e);
+ clip-path:polygon(8% 0,98% 0,93% 100%,4% 100%)
+}
+.ocMember figcaption{
+ position:relative;z-index:1;width:100%;min-height:24px;
+ display:flex;align-items:center;justify-content:center;background:#071731;
+ letter-spacing:.045em;font-size:clamp(14px,3.88vw,18px);text-transform:uppercase;
+ color:var(--cream);border-top:2px solid var(--accent)
+}
+.ocMember figcaption b{
+ position:absolute;bottom:100%;right:3%;display:flex;align-items:center;gap:3px;
+ min-width:32px;justify-content:center;background:var(--accent);color:#09192c;
+ font:400 16px/1.32 var(--display);transform:skew(-8deg);
+ padding-inline:4px;box-shadow:2px 0 #071731
+}
+.ocCargo,.ocDetails{display:grid;grid-template-columns:1fr 1fr;gap:0 5%}
+.ocCargo{padding-top:var(--oc-gap);grid-template-columns:1.17fr 1fr}
+.ocCargo div,.ocDetails div{
+ display:flex;align-items:center;justify-content:space-between;gap:4px;
+ color:var(--oc-light);min-width:0;white-space:nowrap
+}
+.ocCargo dd,.ocDetails dd{color:var(--cream);font-size:1.1em}
+.ocMissing{font:500 13px/1.16 Barlow,sans-serif;color:var(--oc-light);text-align:center;margin-top:6px}
+.ocLedger{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0}
+.ocBounty{
+ display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;text-align:center;
+ padding-block:var(--oc-gap);background:linear-gradient(110deg,#071728ad,#0b182c88);
+ border-block:1px solid #92bdd53d
+}
+.ocBounty:after{
+ content:"";position:absolute;top:15%;bottom:15%;left:50%;width:1px;
+ transform:skew(-9deg);background:var(--oc-line)
+}
+.ocBounty dt,.ocBounty dd{display:flex;align-items:center;justify-content:center;gap:.32em}
+.ocBounty dt{color:var(--cream);font:700 clamp(15px,4.18vw,19px)/1.1 var(--cond);text-transform:uppercase;letter-spacing:.03em}
+.ocBounty>div{color:#b6fa84}
+.ocBounty>div+div{color:#ffb066}
+.ocBounty>div+div dt{padding-left:6px}
+.ocBounty dt svg{color:#b6fa84}
+.ocBounty>div+div svg{color:#ffb066}
+.ocBounty dd{
+ margin-top:4px;align-items:baseline;font:400 clamp(38px,12.7vw,62px)/1.05 var(--display);
+ letter-spacing:-.012em;text-shadow:1px 3px #061124;
+ transform:skew(-5deg);gap:5px
+}
+.ocBounty small,.ocScore .total small{
+ font:700 16px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em
+}
+.ocScore summary{
+ display:flex;align-items:center;justify-content:space-between;gap:9px;
+ list-style:none;cursor:pointer;touch-action:manipulation;
+ padding:var(--oc-gap) 3px;border-bottom:1px solid var(--oc-line)
+}
+.ocScore summary::-webkit-details-marker{display:none}
+.ocScore summary:after{
+ content:"";width:7px;height:7px;flex-shrink:0;transform:rotate(45deg);
+ border:solid currentColor;border-width:0 2px 2px 0;margin:-2px 2px 0 0
+}
+.ocScore[open] summary:after{transform:rotate(225deg);margin:2px 2px 0 0}
+#overlay .ocScore .total{position:static;white-space:nowrap;font:400 clamp(29px,8.7vw,41px)/1.06 var(--display);transform:skew(-5deg)}
+.ocRecord{display:flex;align-items:center;gap:6px;color:var(--oc-yellow);margin-left:auto;font-size:15px}
+.ocRecord>span{display:flex;flex-direction:column;color:var(--oc-light)}
+.ocRecord b{color:var(--oc-yellow);font-size:1.22em;line-height:1}
+.ocRules{font:500 15px/1.27 Barlow,sans-serif;color:var(--oc-light);padding:10px 0;border-bottom:1px solid var(--oc-line)}
+.ocDetails div{padding-top:var(--oc-gap)}
+.ocLinks{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-block:var(--oc-gap);color:var(--aqua)}
+.ocLinks span{margin-left:auto;font-weight:600;color:var(--oc-light)}
+#overlay .ocBoard .fumResult{margin:0}
+#overlay .ocBoard .fumMedals summary{min-height:40px;line-height:40px;font-size:16px}
+#overlay .ocBoard .fumMedals>div{font-weight:600;font-size:15px;line-height:1.22}
+#overlay .ocNetLoss .fumMedals summary b{color:#ffa273}
+.ocActions{display:flex;gap:9px}
+#overlay .ocActions button{
+ font:400 19px/1 var(--display);letter-spacing:.032em;white-space:nowrap;
+ margin:0;padding:0 8px;min-height:48px;flex:1 1 0;gap:7px;
+ box-shadow:0 3px #b33a20,0 5px #061024
+}
+#overlay .ocActions button+button{
+ color:var(--cream);background:#193149;border:1px solid #7396ac;
+ box-shadow:0 3px #092037,0 5px #061024
+}
+#overlay .ocActions button:hover{background:#ff9850;color:#101424}
+#overlay .ocActions button:focus-visible,.ocBoard summary:focus-visible{
+ outline:2px solid var(--cream);outline-offset:2px
+}
+@media(min-width:475px) and (orientation:landscape){
+ #overlay .panel.results{width:min(980px,100%);font-size:clamp(14px,2.1vw,18px);container:outcome/inline-size}
+ .ocBoard{
+  --oc-gap:clamp(6px,1.9vh,15px);--oc-pad:clamp(11px,3.33vh,27px);
+  grid-template-columns:1fr 1fr;column-gap:clamp(16px,3vw,34px)
+ }
+ .ocPoster{grid-row:span 2;align-self:stretch;width:100%;max-height:435px}
+ .ocBoard:has(details[open]) .ocPoster{align-self:start;position:sticky;top:0}
+ .ocPlace{font-size:clamp(12px,1.88vw,17px)}
+ #overlay .ocHeadline h2{font-size:clamp(32px,6.27vw,64px);margin-top:5px;margin-bottom:8px}
+ .ocCrew{min-height:clamp(115px,20vw,205px)}
+ .ocBounty{padding:0 0 var(--oc-gap);background:none;border-top:0}
+ .ocBounty dt{font-size:clamp(13px,2.04vw,20px)}
+ .ocBounty dd{font-size:clamp(34px,6.65vw,60px)}
+ .ocRecord{font-size:clamp(13px,1.82vw,16px)}
+ #overlay .ocScore .total{font-size:clamp(27px,4.28vw,43px)}
+ #overlay .ocActions button{font-size:clamp(15px,2.26vw,21px)}
+}
+@media(max-height:400px) and (orientation:landscape){
+ .ocBounty dd{font-size:clamp(35px,12.35vh,50px)}
+ #overlay .ocScore .total{font-size:32px}
+ .ocRecord{font-size:14px}
+ #overlay .ocActions button{min-height:44px;font-size:18px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ #overlay .panel.results{font-size:14px}
+ .ocBoard{--oc-pad:11px;--oc-gap:6px}
+ .ocBounty dd{font-size:35px}
+ #overlay .ocScore .total{font-size:27px}
+ .ocRecord{font-size:13px}
+ #overlay .ocActions button{min-height:44px}
+ #overlay .ocBoard .fumMedals summary{min-height:35px;line-height:35px;font-size:14px}
+ .ocCrew{min-height:115px}
+}
+@media(max-height:330px) and (orientation:landscape){
+ .ocBoard{--oc-pad:9px;--oc-gap:5px}
+}
+@media(max-height:762px) and (orientation:portrait){
+ .ocBoard{--oc-pad:clamp(11px,7vh - 31px,19px);--oc-gap:clamp(6px,3.9vh - 19px,11px)}
+ .ocCrew{min-height:clamp(118px,18.3vh,140px)}
+ #overlay .ocHeadline h2{font-size:min(12vw,6.45vh)}
+ .ocBounty dd{font-size:min(12.7vw,6.7vh)}
+ #overlay .ocScore .total{font-size:min(8.7vw,4.85vh)}
+}
+@media(max-width:362px),(max-height:623px) and (orientation:portrait){
+ #overlay .panel.results{font-size:14px}
+ .ocBoard{--oc-pad:10px;--oc-gap:6.5px}
+ .ocPlace{font-size:12px}
+ #overlay .ocHeadline h2{font-size:36px;margin-block:3px 7px}
+ .ocCrew{min-height:112px}
+ .ocMember figcaption{font-size:14px;min-height:22px}
+ .ocBounty dd{font-size:38px}
+ .ocBounty dt{font-size:14px}
+ .ocRecord{font-size:13px}
+ .ocBounty small,.ocScore .total small{font-size:14px}
+ #overlay .ocScore .total{font-size:29px}
+ #overlay .ocActions button{min-height:44px;font-size:15px}
+ #overlay .ocBoard .fumMedals summary{min-height:36px;line-height:36px;font-size:14px}
+ .ocMissing{font-size:12px;margin-top:4px}
+}
+@media(max-width:414px),(max-width:731px) and (orientation:landscape){
+ #overlay .ocActions button+button,#overlay .ocActions button:has(+button){font-size:15px}
+ #overlay .ocActions button+button svg,#overlay .ocActions button:has(+button) svg{display:none}
+ .ocBounty dt{gap:4px;letter-spacing:0}
+ .ocBounty dt svg{width:17px}
+ .ocBounty small{font-size:14px}
+}
+@media(max-width:731px) and (orientation:landscape){
+ .ocMember figcaption{font-size:clamp(13px,2.185vw,16px)}
+ .ocCargo{grid-template-columns:1.28fr 1fr}
+}
+/* Larghezza utile in orizzontale, tolti gli ingombri del telefono. */
+@container outcome (max-width:534px){
+ .ocBoard{font-size:12px;--oc-pad:9px;--oc-gap:5px;column-gap:12px}
+ #overlay .ocBoard .fumMedals summary{font-size:14px}
+ .ocPlace{font-size:10.5px;letter-spacing:.035em;gap:3px}
+ .ocPlace svg,.ocBounty dt svg{width:13px}
+ #overlay .ocHeadline h2{font-size:clamp(28px,6vw,32px)}
+ .ocMember figcaption{font-size:12px;letter-spacing:.016em}
+ .ocCargo{grid-template-columns:1.41fr 1fr}
+ .ocMissing{font-size:12px}
+ .ocBounty dd{font-size:31px;gap:3px}
+ .ocBounty dt,.ocBounty small,.ocRecord{font-size:12px}
+ .ocRecord>svg{display:none}
+ #overlay .ocScore .total{font-size:24px}
+ #overlay .ocActions button,#overlay .ocActions button+button,#overlay .ocActions button:has(+button){font-size:13px;padding:0 4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ocHeadline{animation:ocIn .25s cubic-bezier(.15,.83,.44,1.14) backwards}
+ .ocMember img{animation:ocUp .247s ease-out backwards;animation-delay:.045s}
+ .ocMember:nth-of-type(2) img{animation-delay:.082s}
+ .ocMember:nth-of-type(3) img{animation-delay:.119s}
+ .ocMember:nth-of-type(4) img{animation-delay:.156s}
+ .ocBounty dd{animation:ocAmount .23s .105s ease-out backwards}
+ .ocHeadline em:before,.ocHeadline em:after{animation:ocSpark .53s .21s ease-out backwards}
+ .ocHeadline em:after{animation-delay:.33s}
+}
+@keyframes ocIn{from{transform:translateX(-22px);opacity:0}}
+@keyframes ocUp{from{transform:translateY(17%);opacity:0}}
+@keyframes ocAmount{from{transform:skew(-5deg) scale(1.23);opacity:.2}}
+@keyframes ocSpark{from{scale:.1;rotate:-20deg}55%{scale:1.33;rotate:7deg}}
+
+#overlay .ocActions button.ocCamera{color:var(--aqua);background:#173853;flex:0 0 48px;padding:0 6px;min-height:44px}
+#overlay .ocActions button.ocCamera svg{display:block}
+
+@container outcome (max-width:780px){
+ .ocActions{gap:6px;min-width:0}
+ #overlay .ocActions:has(button:nth-child(3)) button:not(.ocCamera){font-size:clamp(13px,2.38cqw,17px);padding-inline:4px;white-space:normal}
+ #overlay .ocActions:has(button:nth-child(3)) button:not(.ocCamera) svg{display:none}
+}
+@media (max-width:385px){
+ .ocActions{gap:5px}
+ #overlay .ocActions:has(button:nth-child(3)) button{white-space:normal;font-size:14px;line-height:1.04;padding-inline:4px}
+}
+
+#lastTrade{position:fixed;right:var(--right);bottom:max(7vh,var(--bottom));z-index:7;color:var(--navy);background:var(--orange);box-shadow:0 4px #98391d;transform:skew(-6deg);font:400 18px var(--display);padding:4px 17px}

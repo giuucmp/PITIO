@@ -1,0 +1,331 @@
+.actions,#menu:has(#restart:not([hidden])) .actions{top:56%;gap:clamp(7px,1.3vh,14px)}
+#multi{width:100%;margin-top:5px;background:#0c1a34ee;box-shadow:0 4px 0 #02081a;transform:skew(-10deg);color:var(--aqua);border:1.6px solid currentColor;font:400 clamp(18px,calc(var(--w)*.061),30px) var(--display);justify-content:flex-start;padding:0 7%;min-height:clamp(44px,calc(var(--w)*.14),72px);letter-spacing:.055em}
+#multi svg{width:1em}#multi b{font:700 .85em var(--cond);margin-left:auto;color:var(--cream)}
+#multi:hover{background:#073a49}
+.extras{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.extras #restart,.extras #guide{padding:0 4px;font-size:clamp(14px,calc(var(--w)*.043),21px);letter-spacing:.05em}
+.extras #restart:not([hidden])+#guide:before{content:'';height:1.1em;width:2px;background:#fff7}
+.extras #restart:not([hidden])+#guide span{display:none}
+@media (max-aspect-ratio:94/100){
+ .actions,#menu:has(#restart:not([hidden])) .actions{top:unset;bottom:max(calc(var(--bottom) + 32px),8.4vh);gap:8px;width:calc(var(--w)*.92);left:calc(50vw - var(--w)*.46)}
+ #menu{--w:min(74vw,43vh)}
+ #brand{top:22%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .actions,#menu:has(#restart:not([hidden])) .actions{top:52%;gap:6px;width:calc(var(--w)*.98);left:var(--x)}
+ #multi{min-height:36px;font-size:clamp(14px,4.2vh,20px)}
+ .extras #restart,.extras #guide{min-height:30px;font-size:clamp(12px,3.8vh,16px);letter-spacing:0;padding:0}
+ #menu:has(#restart:not([hidden])) footer{display:none}
+}
+@media(orientation:landscape) and (max-height:386px){#menu footer{display:none}}
+#overlay.booking{background:linear-gradient(120deg,#06162bd9,#0c102877)}
+.panel.bookingPanel{border-color:var(--aqua);background:linear-gradient(130deg,#193c52f8,#111b37fc 65%);box-shadow:0 5px 0 #0009,0 25px 48px #02081491}
+.ticketHead b,.manifest>strong,.ticketGap,.ticketCode small,.awaiting{display:flex;gap:.45em;align-items:center;text-transform:uppercase;letter-spacing:.095em;font:700 15px var(--cond);color:var(--aqua)}
+.ticketHead h2{color:var(--cream);margin:7px 0 16px}
+.playbill{display:flex;overflow:hidden;gap:4px;transform:skew(-5deg);margin:0 4px 14px}
+.pf{background:linear-gradient(152deg,var(--portrait,#69cfd2),#132344 96%);position:relative;display:block;flex:1;overflow:hidden}
+.pf.kate{--portrait:#a380ce}.pf.barbara{--portrait:#e17952}.pf.miky{--portrait:#5e87ce}
+.pf img{width:100%;height:auto;display:block;filter:drop-shadow(3px 4px 2px #0006)}
+.playbill .pf img{transform:skew(5deg) scale(1.05)}
+.passButton,.panel .passButton{width:100%;min-height:46px;color:var(--aqua);border:1px solid #68d5d4a0;letter-spacing:.04em;border-radius:3px;background:#092137;gap:.4em;font-size:17px}
+.panel .passButton.strong,.panel .passButton:hover{background:var(--aqua);color:#082137;box-shadow:0 3px #276076}
+.panel .passButton.strong{font:400 20px var(--display)}
+.ticketGap{justify-content:center;color:#fff4dc;letter-spacing:.06em;font-size:14px;margin:17px 0 10px}
+.ticketGap:before,.ticketGap:after{content:'';height:1px;flex:1;background:#ffffff42}
+#joinForm{display:flex;gap:10px}
+#invite,.copyField{background:#081527;border:1px solid #506886;border-radius:3px;color:#fff7df;user-select:text;-webkit-user-select:text;font:700 24px var(--cond);outline:none;min-width:0;width:100%;padding:5px 10px;letter-spacing:.18em;text-align:center;touch-action:manipulation}
+#invite:focus,.copyField:focus{border-color:var(--aqua)}
+.copyField{font-size:15px;letter-spacing:0}
+#joinForm button{width:auto;min-width:36%}
+.panel.bookingPanel .entryError,#inviteHelp{display:block;color:#ffaf86}
+#inviteHelp:not(:empty){padding-top:8px}
+.bookingPanel.room{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px;width:min(760px,100%);padding:26px}
+.ticketCode{padding:10px 12px;color:#0b1930;border-radius:3px;box-shadow:0 4px #a88462;background:var(--cream);display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:7px}
+.ticketCode small{color:#665241}
+.ticketCode b{font:400 clamp(26px,4vw,36px)/1.2 var(--display);letter-spacing:.09em}
+.ticketCode .passButton{width:max-content;border:0}
+.roomInvite{container:ticket/inline-size;min-width:0}
+.ticketCode>span{margin-right:auto;white-space:nowrap}
+.ticketCode b{display:block;user-select:all;-webkit-user-select:all}
+.roomInvite:not(.qrShown) .ticketCode b{font-size:clamp(18px,8.3cqw,30px)}
+.roomInvite .ticketCode .passButton{min-height:44px}
+.ticketCode .qrTrigger{
+ width:45px;height:46px;min-height:44px;flex-shrink:0;
+ color:#0a2137;border:1.5px solid #16314980;border-radius:3px;padding:0
+}
+.ticketCode .qrTrigger:hover,.ticketCode .qrTrigger:focus-visible{color:var(--cream);background:#0b2941}
+.ticketCode .qrTrigger:focus-visible,.ticketCode .passButton:focus-visible{outline:2px solid #092137}
+.roomInvite .copyField{
+ display:block;resize:none;font:600 16px/1.15 var(--cond);word-break:break-all;
+ letter-spacing:0;field-sizing:content;min-height:46px
+}
+.roomInvite:not(.qrShown) :is(.qrIntro,.qrImage,.qrBack),.roomInvite.qrShown .qrTrigger{display:none}
+@container ticket (max-width:300px){
+ .ticketCode .passButton{padding-inline:8px;font-size:16px;min-height:44px}
+ .ticketCode .passButton svg{display:none}
+ .ticketCode small{font-size:13px;letter-spacing:.04em}
+ .ticketCode .qrTrigger{width:44px;height:44px}
+}
+@container ticket (max-width:224px){
+ .roomInvite .ticketCode{padding:5px 6px;gap:4px}
+ .roomInvite .ticketCode b{letter-spacing:.055em}
+ .roomInvite .ticketCode small{font-size:12px;letter-spacing:.02em}
+ .roomInvite .ticketCode .passButton{padding-inline:5px;font-size:15px}
+}
+.lobbyHint{display:flex;gap:12px;padding:8px 0 0;align-items:flex-start;color:var(--orange)}
+.lobbyHint b{font:700 19px var(--cond);text-transform:uppercase}
+.lobbyHint p{margin:3px 0 0}
+.manifest>strong{justify-content:space-between;color:var(--cream);margin:0 25px 10px 0;letter-spacing:.06em}
+.manifest>strong span{color:var(--aqua)}
+.berths{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.seat,.seat:disabled{display:flex;position:relative;flex-direction:column;align-items:stretch;padding:0;gap:0;opacity:1;border:2px solid #435877;background:#0d1e36;overflow:hidden;border-radius:3px;justify-content:space-between}
+.seat .pf{width:100%;height:clamp(78px,11vh,124px);flex:none}
+.seat img{position:absolute;width:89%;min-width:90px;max-width:180px;left:50%;transform:translateX(-50%);top:-3%}
+.seat b,.seat small{padding:2px 3px;line-height:1;text-align:center}
+.seat b{margin-top:4px}.seat small{font-size:13px;font-weight:600;letter-spacing:.06em;color:#9ebcd6;margin-bottom:4px}
+.seat:disabled{border-color:#87b1d5}
+.seat.me,.seat:hover:enabled{color:var(--navy);background:var(--aqua);border-color:var(--aqua)}
+.seat.me small,.seat:hover:enabled small{color:var(--navy)}
+.seat.me:after{content:'✓';position:absolute;top:3px;right:4px;width:22px;height:22px;border-radius:50%;background:var(--aqua)}
+.awaiting{justify-content:center;text-align:center;min-height:44px}
+@media(max-width:602px) and (orientation:portrait){
+ .bookingPanel.room{display:flex;flex-direction:column;align-items:stretch;gap:15px;padding:18px}
+ .manifest>strong{margin-right:0}
+ .seat .pf{height:clamp(68px,11vh,100px)}
+ .ticketHead h2{font-size:32px}
+ .lobbyHint,.ticketCode p{padding:0}
+ .lobbyHint p{font-size:14px}
+}
+@media(max-height:535px) and (orientation:landscape){
+ .bookingPanel:not(.room){width:min(616px,100%);padding:16px 21px}
+ .bookingPanel:not(.room) .playbill{float:left;width:39%;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 24px 0 3px}
+ .bookingPanel:not(.room) .playbill .pf{height:min(26vh,114px)}
+ .bookingPanel:not(.room) .playbill img{width:90%;margin:auto}
+ .bookingPanel:not(.room) .passButton.strong{width:54%}
+ #joinForm{width:54%}
+ .bookingPanel.room{gap:16px;grid-template-columns:1fr 1fr;padding:12px 18px}
+ .ticketHead h2{font-size:26px;margin:4px 0 10px}
+ .ticketCode b{font-size:23px}
+ .ticketCode{padding:6px 9px;margin-bottom:10px}
+ .bookingPanel .passButton{min-height:38px;font-size:15px}
+ .lobbyHint{padding:0;gap:7px}.lobbyHint p,.bookingPanel p{font-size:14px}
+ .manifest>strong{font-size:14px;margin-bottom:6px;margin-right:28px}
+ .berths{gap:6px;margin-bottom:7px}
+ .seat .pf{height:min(16vh,72px)}
+ .seat img{width:65%;min-width:70px}
+ .seat b{font-size:15px;margin-top:1px}
+ .seat small{font-size:11px;margin:0 0 2px}
+ .awaiting{font-size:13px;letter-spacing:.02em;min-height:36px}
+}
+#teamVote{position:fixed;z-index:16;top:calc(var(--top) + 5px);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:9px;background:#0a1c32;border-bottom:3px solid var(--aqua);padding:8px 13px;width:max-content;max-width:96vw;box-shadow:0 5px 25px #0108177d;font:700 17px var(--cond)}
+#teamVote small{display:block;color:var(--aqua)}
+#teamVote button{background:#304764;font-size:16px}
+#teamVote .agree{background:var(--aqua);color:var(--navy)}
+.team-grid{margin-bottom:14px}
+.crewRow{border-bottom:1px solid #61839d52;padding:6px 0}
+.crewRow .crewMain,.crewRow .crewMain:disabled{display:flex;text-align:left;width:100%;opacity:1;padding:2px 0;justify-content:flex-start;text-transform:none;font:700 16px Barlow;letter-spacing:0}
+.crewRow .crewMain b,.crewRow .crewMain small{display:block}
+.crewRow .crewMain small{font:600 15px var(--cond);color:#b4cad8}
+.crewRow .crewMain i{font:700 12px var(--cond);letter-spacing:.045em;text-transform:uppercase;color:#ff9e74;margin-left:4px}
+.crewRow .crewMain strong{display:flex;align-items:center;gap:3px;margin-left:auto}
+.crewRow .pf{width:47px;height:49px;flex:none;border-radius:3px}
+.crewRow p{font-size:14px;margin:5px 0}
+.crewRow.isMe .pf{border:2px solid var(--aqua)}
+.crewRow .scout{font-size:14px;min-height:36px;flex-wrap:wrap}
+#snack{z-index:10}
+
+.bookingPanel.room>.x{position:absolute;margin:0;top:7px;right:9px;min-height:34px;width:34px;height:34px}
+.seat .pf img{top:0;height:119%;width:auto;min-width:0;max-width:100%;object-fit:contain;object-position:center top}
+@media(min-aspect-ratio:94/100) and (max-height:520px){
+ #brand{top:27%}
+ .actions,#menu:has(#restart:not([hidden])) .actions{top:53%}
+ #menu{--w:min(33.9vw,62vh)}
+ #menu footer{bottom:var(--bottom)}
+}
+@media(min-aspect-ratio:94/100) and (min-height:521px){
+ #brand{top:30%}
+}
+@media(orientation:portrait) and (max-height:695px){
+ .bookingPanel.room{padding:10px 12px;gap:8px}
+ .ticketHead h2{font-size:26px;margin:1px 0 7px}
+ .ticketCode{padding:5px 10px;margin-bottom:8px}
+ .ticketCode b{font-size:21px}
+ .lobbyHint b{font-size:16px}
+ .manifest>strong,.berths{margin-bottom:5px}
+ .seat .pf{height:clamp(54px,10.5vh,80px)}
+ .seat b{font-size:15px;margin-top:1px}
+ .seat small{font-size:11px;margin:0 0 1px}
+ .awaiting{font-size:13px;letter-spacing:.02em;min-height:36px}
+}
+@media(orientation:landscape) and (max-height:360px){
+ .bookingPanel.room{padding:10px 14px}
+ .bookingPanel .ticketHead h2{font-size:22px}
+ .lobbyHint p{font-size:13px}
+ .bookingPanel .seat .pf{height:15.5vh}
+ .bookingPanel.room > .x{top:4px;right:5px}
+}
+
+.panel .passButton.restore{margin-top:8px;font-size:16px;min-height:40px}
+@media(max-height:535px) and (orientation:landscape){.panel.bookingPanel .passButton.restore{width:54%}}
+
+/* Il margine include l'inclinazione delle due strisce anche su schermi larghi. */
+#menu .actions,#menu:has(#restart:not([hidden])) .actions{gap:calc(var(--w)*.048 + 2px)}
+@media(orientation:portrait) and (max-width:339px){
+ #menu #brand{top:25%;width:calc(var(--w)*.94);font-size:calc(var(--w)*.94);left:calc(50% - var(--w)*.47)}
+}
+@media(orientation:landscape) and (max-height:405px){
+ .bookingPanel.room .manifest .passButton.strong{font-size:16px;min-height:36px}
+}
+@media(orientation:landscape) and (min-height:521px) and (max-height:670px){
+ #menu .actions,#menu:has(#restart:not([hidden])) .actions{top:54%}
+}
+
+/* Il biglietto si apre nello stesso pannello. Gli avvisi della squadra
+   rimangono sopra il QR anche durante la pausa condivisa. */
+#overlay .panel:has(.roomInvite.qrShown){
+ display:block;width:min(410px,100%);padding:clamp(14px,2.4vh,24px);
+ background:linear-gradient(127deg,#1c3e55,#0b1930 82%);border-color:var(--aqua)
+}
+.panel:has(.roomInvite.qrShown)>:not(.boarding,.roomInvite),.boarding:has(.qrShown)>:not(.roomInvite){display:none}
+.roomInvite.qrShown{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(9px,1.62vh,16px)}
+.qrIntro{text-align:center}
+.qrIntro small{
+ display:flex;gap:7px;align-items:center;justify-content:center;text-transform:uppercase;
+ font:700 15px var(--cond);letter-spacing:.085em;color:var(--aqua)
+}
+.qrIntro small:before,.qrIntro small:after{content:"";flex:1;max-width:45px;height:1px;background:#67e4d888}
+#overlay .qrIntro h2{color:var(--cream);font-size:clamp(30px,5vh,43px);margin:7px auto 6px}
+#overlay .qrIntro p{font-size:16px;margin:0 auto 4px;line-height:1.15;max-width:27ch}
+.qrImage{
+ justify-self:center;display:flex;justify-content:center;align-items:center;
+ width:min(100%,40vh,307px);aspect-ratio:1;background:white;color:black;forced-color-adjust:none
+}
+.qrImage svg{width:100%;height:auto;fill:#000;shape-rendering:crispEdges}
+.qrImage span{display:block;text-align:center;padding:20px}
+#overlay .qrShown .ticketCode{margin:4px 0 2px;padding:8px 13px}
+#overlay .qrShown .copyField{padding:4px 6px;background:#06162880;color:#d9ecf7;border:1px solid #8ac6e05c}
+#overlay .qrShown .copyField:focus{border-color:var(--aqua)}
+#overlay .qrBack{font-size:18px;min-height:46px;gap:8px;width:100%}
+@media(orientation:portrait) and (max-height:660px){
+ #overlay .panel:has(.roomInvite.qrShown){padding:11px 13px}
+ #overlay .qrIntro h2{font-size:28px;margin:4px auto}
+ #overlay .qrIntro p{font-size:14px}
+ #overlay .qrShown .ticketCode{padding:5px 10px}
+}
+@media(orientation:landscape) and (min-width:445px){
+ #overlay .panel:has(.roomInvite.qrShown){width:min(708px,100%);padding:clamp(12px,4vh,23px)}
+ .roomInvite.qrShown{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(14px,3vw,26px)}
+ .qrIntro{grid-column:2}
+ .qrImage{grid-area:1/1/5/2;width:min(100%,77vh,311px)}
+ #overlay .qrShown .ticketCode{padding:6px 10px}
+ #overlay .qrShown .ticketCode b{font-size:clamp(23px,3.8vw,32px)}
+ #overlay .qrShown .ticketCode .passButton{min-height:44px}
+ #overlay .qrIntro h2{margin:5px auto}
+ #overlay .qrIntro p{font-size:15px;margin-bottom:0}
+}
+@media(orientation:landscape) and (max-height:350px){
+ #overlay .qrIntro h2{margin:3px auto;font-size:26px}
+ #overlay .qrIntro p{font-size:14px}
+ #overlay .qrShown .ticketCode{padding:4px 8px;margin:1px 0 2px}
+ .roomInvite.qrShown{row-gap:7px}
+}
+@media(orientation:landscape) and (max-width:610px){
+ #overlay .qrShown .ticketCode .passButton svg{display:none}
+ #overlay .qrShown .ticketCode .passButton{padding-inline:9px}
+ #overlay .qrShown .ticketCode small{font-size:13px;letter-spacing:.04em}
+ .qrIntro small{font-size:14px;letter-spacing:.045em}
+}
+
+/* La pausa condivisa blocca anche i gesti diretti al pannello sottostante. */
+.waitingForTeam::after{content:"";position:fixed;inset:0;z-index:15;background:#020b1eb8}
+.waitingForTeam #teamVote{top:50%;transform:translate(-50%,-50%);flex-direction:column;gap:14px;padding:20px 30px;border-top:1px solid #61839d75;box-shadow:0 12px 40px #010817a8}
+.waitingForTeam #teamVote b{font:400 25px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.025em}
+.waitingForTeam #teamVote button{background:var(--aqua);color:var(--navy);min-width:145px;min-height:44px}
+
+
+/* La testata resta fuori dall'elenco. Nessuna cornetta può finire dietro
+   il tasto Indietro, nemmeno a metà scorrimento. */
+.panel.contactsPanel{display:flex;flex-direction:column;overflow:hidden;padding:18px 19px 0}
+.contactsPanel>.tag,.contactsPanel>h2{flex:none;padding-right:41px}
+.contactsPanel>h2{margin-bottom:11px}
+.contactsPanel>.x{position:absolute;top:15px;right:17px;margin:0;width:44px;height:44px;min-height:44px}
+.contactsBody{min-height:0;touch-action:pan-y;overflow:auto;scrollbar-color:#42617b transparent;padding:12px 0 16px;border-top:1px solid #61839d52}
+.contactsBody .crewRow .scout{min-height:44px}
+@media(min-width:545px) and (orientation:landscape){
+ .panel.contactsPanel{width:min(760px,100%);padding:13px 15px 0}
+ .contactsPanel>h2{font-size:29px;margin:1px 0 10px}
+ .contactsPanel>.x{top:12px;right:14px}
+ .contactsBody .team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+ .contactsBody .crewRow{display:flex;flex-direction:column;align-items:stretch}
+ .contactsBody .crewRow .scout{margin-top:auto}
+ .contactsBody>p:first-child{font-size:15px;margin-bottom:3px}
+}
+
+@media(orientation:landscape) and (max-height:319px){
+ #menu #brand{top:23%;width:min(var(--w),55vh);font-size:min(var(--w),55vh)}
+ #menu .actions,#menu:has(#restart:not([hidden])) .actions{
+  top:auto;gap:10px;width:min(34vw,190px);bottom:max(7px,calc(var(--bottom) - 6px))
+ }
+ #menu .mainbtn{min-height:38px;font-size:17px}
+ #menu #multi{min-height:34px;margin-top:3px}
+ #menu .extras #restart,#menu .extras #guide{min-height:33px;padding:0 1px}
+}
+
+
+.contactsBody .crewTools{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin-top:auto}
+.contactsBody .crewTools:empty{display:none}
+.contactsBody .crewRow .crewTools button{flex:1 1 43%;padding:5px 7px;min-height:44px;
+ font:700 15px/1.05 var(--cond);gap:5px;letter-spacing:0;white-space:normal;width:auto;margin:0}
+.contactsBody .crewRow .crewTools .assistCmd{border:1px solid #61d9c280;color:#81fbe1;background:#0b373e}
+.contactsBody .crewRow .crewTools .assistCmd:disabled{border-color:#5d7287;color:#e4e6f4;background:#11243b;opacity:.8}
+.contactsBody .crewRow .crewTools .assistCmd:active:not(:disabled){background:var(--aqua);color:#082634}
+
+
+/* Finestre quasi quadrate e telefoni pieghevoli. Le due righe dell'imbarco
+   mantengono lo spazio per il numero dei giocatori anche con «Continua». */
+#multi b{white-space:nowrap;flex-shrink:0}
+@media(min-aspect-ratio:94/100) and (max-width:680px){
+ #menu{--w:min(42vw,54vh);--x:max(var(--left),6.2vw)}
+ #menu #brand{width:var(--w);font-size:var(--w);left:var(--x);top:25%}
+ #brand .strap{font-size:clamp(8px,.055em,14px);letter-spacing:.065em;white-space:nowrap}
+ #menu .actions,#menu:has(#restart:not([hidden])) .actions{
+  left:var(--x);width:clamp(181px,40vw,235px);top:53%;bottom:auto;gap:clamp(9px,2.1vh,13px)
+ }
+ #menu .mainbtn{font-size:clamp(16px,4.55vh,20px);min-height:clamp(38px,10.6vh,48px)}
+ #menu #multi{min-height:clamp(36px,10.2vh,46px);font-size:clamp(14.5px,3.8vh,18px);letter-spacing:.025em;gap:.44em}
+ #menu .extras #restart,#menu .extras #guide{min-height:clamp(34px,9vh,44px);font-size:clamp(12.5px,3.4vh,15px);padding:0 2px;letter-spacing:0}
+ #menu footer{bottom:var(--bottom);font-size:12px;gap:.65em;letter-spacing:.06em}
+ #menu:not([hidden])~#tools{gap:7px;top:var(--top)}
+ #menu:not([hidden])~#tools button{width:39px;height:39px;min-height:39px}
+}
+@media(min-aspect-ratio:94/100) and (max-width:680px) and (max-height:421px){
+ #menu .actions,#menu:has(#restart:not([hidden])) .actions{top:auto;bottom:max(7px,calc(var(--bottom) - 6px),5vh)}
+ #menu footer{display:none}
+}
+@media(max-aspect-ratio:94/100) and (max-height:530px){
+ #menu{--w:min(68vw,43vh)}
+ #menu #brand{top:calc(58px + var(--w)*.38);left:calc(50vw - var(--w)*.5);width:var(--w);font-size:var(--w)}
+ #brand .strap{font-size:clamp(8px,.054em,12px);letter-spacing:.06em;white-space:nowrap}
+ #menu .actions,#menu:has(#restart:not([hidden])) .actions{
+  width:max(184px,var(--w));left:calc(50vw - max(92px,var(--w)*.5));gap:10px
+ }
+ #menu .mainbtn{font-size:18px;min-height:44px}
+ #menu #multi{font-size:16px;min-height:42px;letter-spacing:.022em}
+ #menu .extras #restart,#menu .extras #guide{min-height:35px;font-size:13px;letter-spacing:.025em;padding:0 2px}
+}
+@media(max-aspect-ratio:94/100) and (max-height:395px){
+ #menu .actions,#menu:has(#restart:not([hidden])) .actions{bottom:max(8px,var(--bottom));top:auto}
+ #menu footer{display:none}
+}
+
+
+@media(max-aspect-ratio:94/100) and (min-height:531px){
+ #menu #brand{top:max(22%, calc(var(--top) + 47px + var(--w)*.39))}
+}
+@media(max-aspect-ratio:94/100) and (max-height:339px){
+ #menu{--w:37vh}
+ #menu #brand{top:calc(58px + var(--w)*.38)}
+ #menu .mainbtn{min-height:38px;font-size:16px}
+ #menu #multi{min-height:36px;font-size:15px}
+ #menu .extras #restart,#menu .extras #guide{min-height:32px}
+}

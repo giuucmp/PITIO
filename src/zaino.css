@@ -1,0 +1,223 @@
+/* Due pagine indipendenti. Il dorso resta visibile anche quando si scorre
+   fino al primo recupero o all'ultimo dei quadri. */
+#overlay:has(>.zainoPanel){
+ padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))
+}
+.panel.zainoPanel{
+ --zp:15px;--zg:9px;--zh:88px;--zi:#102b41;--zrust:#923a1f;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);
+ grid-template-rows:auto minmax(0,1fr);gap:var(--zg) var(--zp);
+ width:min(820px,100%);height:min(423px,100%);padding:var(--zp);overflow:hidden;
+ color:var(--cream);font:700 16px/1.12 var(--cond);font-variant-numeric:tabular-nums;
+ background:linear-gradient(130deg,#1b3950,#11273e 39%,#0b172b 85%);
+ box-shadow:0 6px #050f20,0 16px 38px #000b
+}
+.zainoPanel .x{position:absolute;left:var(--zp);top:var(--zp);right:auto;margin:0}
+.zainoPanel :is(.x,button,.zKit,.zPaper):focus-visible{outline:2px solid #ffc861;outline-offset:-2px}
+.zainoPanel .zPaper:focus-visible{outline-color:#18516b}
+.zainoPanel .zFrames button:focus-visible{outline-color:#fff;box-shadow:inset 0 0 0 3px #061124}
+.zTitle,.zTotal,.zCrew,.zHint,.zDiary h3{display:flex;align-items:center}
+.zTitle{grid-column:1;padding-left:52px;min-height:40px;gap:8px;justify-content:space-between}
+.zTitle h2{margin:0;font:400 34px/1 var(--display);text-shadow:1px 2px #071125}
+.zTotal{gap:9px;padding-right:2px;color:#ffbe83;text-transform:uppercase;letter-spacing:.04em}
+.zTotal b{font:400 25px/1.1 var(--display);color:var(--cream);white-space:nowrap;transform:skew(-5deg)}
+.zTotal b span{color:var(--aqua)}
+.zKit,.zPaper{min-height:0;overflow:auto;touch-action:pan-y;scrollbar-width:thin}
+.zKit{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:var(--zg)}
+.zKit>*{flex:none}
+.zCrew{
+ margin:0;padding:0;list-style:none;position:relative;isolation:isolate;overflow:hidden;
+ height:var(--zh);background:linear-gradient(165deg,#357889,#5a95a1 28%,#fda16f 67%,#ffc473);
+ box-shadow:0 2px #050f20
+}
+.zCrew::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:repeating-linear-gradient(0deg,#07152a12 0 1px,transparent 1px 3px),
+ radial-gradient(circle at 75% 53%,#ffe39b 0 12%,transparent 12.5%),
+ linear-gradient(175deg,transparent 60%,#1d5365 61%,#164055 70%,#102b41 71%)
+}
+.zCrew li{position:relative;display:grid;align-content:end;height:100%;width:25%;--accent:#7af4dd}
+.zCrew li:nth-child(2){--accent:#ffa275}
+.zCrew li:nth-child(3){--accent:#a7cdff}
+.zCrew li:nth-child(4){--accent:#ebb6ff}
+.zCrew img{
+ position:absolute;bottom:22px;left:0;width:100%;height:calc(100% - 23px);
+ object-fit:contain;object-position:50% 100%;filter:drop-shadow(2px 0 #07152a59)
+}
+.zCrew li>span{
+ position:relative;display:grid;place-items:center;height:22px;background:#081729;border-top:2px solid var(--accent);
+ font-size:15px;letter-spacing:.035em;text-transform:uppercase
+}
+.zCrew b{
+ position:absolute;right:5%;bottom:22px;min-width:25px;padding:2px 4px;
+ transform:skew(-8deg);box-shadow:2px 0 #0b1c2b;color:#071a2b;background:var(--accent);
+ font:400 17px/1.12 var(--display);text-align:center
+}
+.zCargo{display:grid;grid-template-columns:1.55fr 1fr 1fr;align-items:center}
+.zCargo>div,.zCargo .row{
+ display:block;color:#d4e4ea;font-size:15px;letter-spacing:.02em;text-transform:uppercase;
+ padding:0;text-align:center;border:0
+}
+.zCargo>div+div{border-left:1px solid #a2c6db55}
+.zCargo strong{display:block;color:var(--aqua);text-align:center;font-size:20px;line-height:1.15;text-transform:none}
+.zCargo>div:last-child strong{color:#ffcb7c}
+.zGear{border-top:1px solid #a2c6db48;padding-top:var(--zg)}
+.zGear h3,.zShelf h3{font-size:16px;letter-spacing:.06em;margin:0}
+.zGear p{margin:3px 0 0;font:600 16px/1.2 var(--cond);text-wrap:pretty}
+.zShelf{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--zg)}
+.zShelf>button,.zHint button{padding:0 10px;display:inline-flex;gap:7px;min-height:44px;font-size:16px;border-radius:3px}
+.zShelf>button{background:#254258;border:1px solid #638299;color:var(--cream);justify-self:start}
+.zShelf :is(svg,b){color:var(--aqua)}
+.zShelf h3 b{margin-left:4px;letter-spacing:.02em}
+.zFrames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:1/-1;gap:7px}
+.zFrames:empty{display:none}
+.zFrames button{display:block;padding:2px;height:60px;background:#bc8d53;border:1px solid #ffdf97}
+.zFrames img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 33%}
+
+/* Il registro mantiene un margine rosso per i numeri d'ordine. */
+.zDiary{
+ grid-column:2;grid-row:1/3;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ background:repeating-radial-gradient(ellipse at 94% -90%,#aa804011 0 1px,transparent 1px 9px),#f8ebd1;
+ box-shadow:0 4px 7px #0004;color:var(--zi);padding:0 14px;
+ --number:35px;--space:10px
+}
+.zDiary h3{
+ gap:9px;border-bottom:1px dashed #81552fa3;margin:0;padding:13px 0 11px;color:var(--zrust);
+ font:400 23px/1.12 var(--display);letter-spacing:.02em;transform:skew(-4deg)
+}
+.zLatest{
+ margin-left:auto;display:flex;flex-direction:column;align-items:end;gap:1px;transform:skew(4deg);
+ color:#365568;font:600 13px/1 var(--cond);letter-spacing:.04em;white-space:nowrap
+}
+.zLatest:has([data-z=last]:empty){display:none}
+.zLatest b{font-size:16px;color:var(--zi);text-transform:none;letter-spacing:0}
+.zPaper{position:relative;container-type:size;overflow-anchor:none;scrollbar-color:#33607167 transparent}
+.zPaper ol{padding:0;margin:0;list-style:none}
+.zPaper li{
+ display:grid;grid-template-columns:var(--number) minmax(0,.88fr) minmax(0,1.57fr);gap:var(--space);
+ align-items:center;min-height:clamp(46px,20cqh,54px);border-bottom:1px solid #143a5236
+}
+.zPaper li:first-child{background:#e8bc5c33}
+.zNumber{
+ display:flex;align-items:center;justify-content:center;align-self:stretch;
+ border-right:1px solid #bf563f69;font:400 18px/1.1 var(--display);color:var(--zrust)
+}
+.zPaper b{font:700 17px/1.07 Barlow,sans-serif}
+.zPlace{padding:3px 0;font:700 17px/1.09 var(--cond)}
+.zPlace small{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;margin-top:2px;color:#35546d;font:600 15px/1.1 var(--cond)}
+.zPlace em{color:var(--zrust);font:700 13px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.zHint{gap:9px;border-top:1px dashed #81552fa3;padding:10px 0;color:#26435c;font:500 14px/1.2 Barlow,sans-serif}
+.zHint button{flex:none;margin-left:auto;background:var(--zi);color:var(--cream)}
+.zHint button svg{color:var(--aqua)}
+/* Nel diario aperto le notifiche di squadra prendono per pochi secondi
+   il posto del suggerimento, senza coprire i nomi o la riga in lettura. */
+@supports (anchor-name:--z-note){
+ .zHint [data-z=hint]{flex:1;anchor-name:--z-note}
+ #overlay:has(>.zainoPanel)~#snack{
+  position-anchor:--z-note;left:anchor(left);top:anchor(center);transform:translateY(-50%);
+  width:anchor-size(width);max-width:none;min-height:anchor-size(height);align-content:center;padding:4px 5px;
+  font:700 15px/1.05 var(--cond);text-wrap:balance;background:#102b41;box-shadow:0 2px var(--orange)
+ }
+}
+.zEmpty{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 0}
+.zPaper ol:not(:empty)+.zEmpty{display:none}
+.zEmpty b{font:700 22px/1.05 var(--cond)}
+.zEmpty p{margin:6px 0 0;color:#38536c;font-size:15px;line-height:1.24;max-width:28ch;text-wrap:balance}
+.zStamp{width:min(168px,65%);color:#316878;margin-bottom:12px;transform:rotate(-6deg)}
+
+@media(orientation:portrait),(max-width:429px){
+ .panel.zainoPanel{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,max-content) minmax(190px,1fr);
+  width:min(445px,100%);height:min(805px,100%);--zh:clamp(74px,12vh,102px)
+ }
+ .zDiary{grid-column:1;grid-row:3}
+ .zKit{max-height:49vh}
+}
+@media (max-height:428px) and (orientation:landscape),(orientation:portrait) and (max-height:740px){
+ .panel.zainoPanel{--zp:12px;--zg:7px;--zh:77px}
+ .zFrames button{height:49px}
+ .zTitle h2{font-size:30px}
+ .zDiary h3{font-size:21px;padding:10px 0}
+ .zHint{padding:7px 0}
+}
+@media (orientation:landscape) and (max-height:342px),(orientation:portrait) and (max-height:630px){
+ .panel.zainoPanel{--zp:8px;--zg:4px;--zh:64px}
+ .zCargo>div,.zCargo .row{font-size:14px}
+ .zCargo strong{font-size:18px}
+ .zGear p{font-size:15px;margin-top:1px}
+ .zCrew li>span{font-size:14px}
+ .zDiary h3{padding:8px 0}
+ .zHint{padding:5px 0;font-size:13px}
+ .zHint button,.zShelf>button{min-height:40px}
+ .zPaper li{min-height:clamp(42px,25cqh,49px)}
+ .zStamp{width:93px;margin-bottom:4px}
+ .zEmpty b{font-size:19px}
+ .zEmpty p{font-size:14px}
+}
+@media (orientation:landscape) and (max-width:735px),(max-width:375px){
+ .zTotal{flex-direction:column;align-items:end;gap:2px;font-size:13px;line-height:1;letter-spacing:.03em}
+ .zTotal b{font-size:21px;line-height:1}
+ .zTitle{padding-left:47px}
+ .zTitle h2{font-size:27px}
+ .zShelf{gap:6px}
+ .zShelf>button,.zHint button{padding:0 7px}
+ .zShelf h3{margin:0;font-size:15px;letter-spacing:.02em}
+ .zDiary{--number:28px;--space:7px;padding:0 9px}
+ .zDiary h3{font-size:19px}
+ .zLatest{font-size:12px}
+ .zLatest b{font-size:15px}
+ .zPaper b{font:700 16px/1.08 var(--cond)}
+ .zPaper .zPlace{font-size:16px}
+ .zPlace small{font-size:14px}
+ .zHint{font:600 15px/1.1 var(--cond)}
+ .zHint button{font-size:15px}
+ .zHint svg{display:none}
+ .zCrew b{min-width:20px;font-size:16px;right:2px}
+ .zCrew li>span{font-size:13px}
+ #overlay:has(>.zainoPanel)~#snack{font-size:14px;padding:2px 3px}
+}
+@media (orientation:landscape) and (max-height:384px),(orientation:landscape) and (max-width:735px),(orientation:portrait) and (max-height:700px){
+ .zShelf:has(.zFrames:not(:empty)){
+  grid-template-columns:minmax(0,1fr) clamp(58px,11vw,96px);gap:3px 7px
+ }
+ .zShelf:has(.zFrames:not(:empty))>button{grid-area:1/2/3/3;justify-self:stretch;align-self:stretch;flex-direction:column;gap:2px;padding:0}
+ .zShelf:has(.zFrames:not(:empty))>button svg{display:none}
+ .zShelf h3{font-size:14px}
+ .zFrames{grid-column:1;gap:4px}
+ .zFrames button{height:44px}
+}
+@media (orientation:landscape) and (max-width:535px){
+ .panel.zainoPanel{--zp:7px}
+ .zTotal{font-size:12px;line-height:1;text-align:right}
+ .zTitle h2{font-size:24px}
+ .zShelf>button{gap:4px;padding:0 5px}
+ .zShelf>button svg{display:none}
+ .zCrew li>span{font-size:12px;letter-spacing:0}
+ .zCrew b{right:1px;min-width:16px;font-size:14px;padding:1px 3px}
+ .zStock{display:none}
+ .zDiary{--number:23px;--space:5px;padding:0 6px}
+ .zLatest{display:none}
+ .zPaper li{grid-template-columns:var(--number) minmax(0,.84fr) minmax(0,1.52fr)}
+ .zPaper :is(b,.zPlace){font-size:15px}
+}
+@media (orientation:landscape) and (max-height:303px),(orientation:portrait) and (max-height:485px){
+ #overlay:has(>.zainoPanel){
+  padding-block:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-bottom))
+ }
+ .panel.zainoPanel{--zp:7px;--zg:3px;--zh:56px}
+ .zPaper li{min-height:clamp(40px,33.33cqh,46px)}
+ .zPlace{padding:2px 0}
+ .zPlace small{margin-top:1px}
+ .zDiary h3{font-size:18px;padding:7px 0}
+ .zHint{font:600 14px/1.05 var(--cond)}
+ .zStamp{width:78px}
+ .zEmpty p{font-size:14px;margin-top:4px}
+ .zGear{padding-top:2px;font:600 14px/1.04 var(--cond)}
+ .zGear h3,.zGear p{display:inline;font-size:14px;line-height:1.04}
+ .zGear h3{margin-right:6px;letter-spacing:.02em}
+ .zCargo{grid-template-columns:1.15fr 1fr 1.12fr}
+ .zCargo>div,.zCargo .row{letter-spacing:0}
+ .zCargo strong{display:inline;font-size:16px;margin-left:4px}
+ .zStock{display:none}
+ .zFrames button{min-height:38px;height:38px}
+}

@@ -1,0 +1,67 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+const out='output/playwright'
+await fs.mkdir(out,{recursive:true})
+const browser=await chromium.launch({channel:'msedge',headless:true})
+const errors=[]
+try{
+ const p=await browser.newPage({viewport:{width:844,height:390},isMobile:true,hasTouch:true,deviceScaleFactor:1})
+ p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+ p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
+ await p.goto(process.env.URL||'http://127.0.0.1:5194')
+ const tap=act=>p.locator('[data-do="'+act+'"]:visible').first().tap({timeout:5000})
+ const shot=async n=>{await p.waitForTimeout(210);await p.screenshot({path:out+'/'+n+'.png'})}
+ await p.locator('#start:enabled').waitFor({timeout:8000})
+ await tap('sound')
+ await tap('help')
+ await shot('help')
+ await tap('close')
+ await tap('start')
+ const start=Date.now()
+ await p.keyboard.press('Escape')
+ assert(await p.locator('#film').isVisible())
+ for(const [t,n] of [[7,'imbarco'],[17,'dialogo'],[26,'cani'],[31,'firenze'],[36,'brigadiere'],[46,'panetto']]){
+  await p.waitForTimeout(Math.max(0,t*1000-(Date.now()-start)))
+  await shot(n)
+ }
+ await p.locator('#hud').waitFor({timeout:29000})
+ console.log('Intro',Date.now()-start)
+ await shot('controlli')
+ await tap('interact')
+ await shot('briefing')
+ await tap('close')
+ await tap('phone')
+ await shot('telefono')
+ await tap('crew')
+ await shot('rubrica')
+ await tap('call:barbara')
+ await tap('power')
+ await tap('phone');await tap('radar')
+ await p.waitForTimeout(3400)
+ await shot('abilita')
+ await tap('phone');await tap('map')
+ await shot('mappa')
+ await tap('level:2')
+ await tap('phone')
+ await p.setViewportSize({width:390,height:844})
+ await shot('cellulare')
+ await tap('light')
+ await p.waitForTimeout(3400)
+ await shot('gioco')
+ const joy=p.locator('#joy')
+ const rect=await joy.boundingBox()
+ const cdp=await p.context().newCDPSession(p)
+ const touch=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts})
+ const pos={x:rect.x+rect.width/2,y:rect.y+rect.height*.5}
+ await touch('touchStart',[pos]);await touch('touchMove',[{...pos,y:pos.y+44}])
+ await p.waitForTimeout(1000)
+ await touch('touchEnd',[])
+ await tap('pause')
+ await shot('pausa')
+ await tap('crt');await tap('close')
+ await shot('cammino')
+ assert.deepEqual(errors,[])
+ console.log('Edge OK')
+} catch(err){console.error(errors);throw err}
+finally{await browser.close()}

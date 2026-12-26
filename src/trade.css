@@ -1,0 +1,478 @@
+#overlay:has(>.fumPanel){container:fumView / size}
+.panel.fumPanel,.fumResult{--lime:#b6fa84;--muted:#bad2de;--edge:#bcd9ee33}
+.panel.fumPanel{
+ --space:14px;--pad:20px;--head-gap:14px;--head-height:40px;
+ --line:37px;--dial:44px;--summary:38px;--portrait:51px;--face:26px;
+ container:fumio / inline-size;
+ width:min(430px,100%);padding:var(--pad);border-color:var(--lime);
+ background:linear-gradient(125deg,#183d50eb,#0c2339f5 42%,#08152a 95%),#112338;
+ font-variant-numeric:tabular-nums
+}
+.panel.fumPanel p{margin:0;font:500 15px/1.24 Barlow,sans-serif}
+.panel.fumPanel .x{position:absolute;top:calc(var(--pad) - 1px);right:var(--pad);margin:0;padding:0}
+.fumHead{
+ display:grid;grid-template-columns:auto 1fr auto 40px;grid-template-rows:minmax(var(--head-height),auto) auto;
+ align-items:center;column-gap:var(--head-gap)
+}
+.fumPanel .fumLogo{display:inline-block;font:400 33px/1 var(--display);transform:skew(-9deg);color:var(--lime);text-shadow:2px 3px #081628}
+.fumLogo span{color:var(--cream)}
+.fumRound,.fumBalances span,.fumDeal small,.fumLine.labels,.fumAsk label{
+ font:700 14px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.045em;color:var(--muted)
+}
+.fumRound b{color:var(--cream);font-size:16px;display:block}
+.fumRound span{font-size:13px;letter-spacing:.015em}
+.fumTime{grid-row:1;grid-column:-3;margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:var(--lime);font:700 21px/1 var(--cond)}
+.fumTime.urgent{color:#ffad7b}
+.fumTrack{grid-column:1/-1;grid-row:2;display:flex;height:4px;gap:4px;transform:skew(-15deg);margin:10px 0 var(--space)}
+.fumTrack i{flex:1;background:var(--edge)}
+.fumTrack .past{background:#75baae}
+.fumTrack .won{background:#ffc377}
+.fumTrack .now{background:var(--lime);box-shadow:0 0 7px #b6fa8480}
+.fumTrack .now.won{background:linear-gradient(90deg,#ffc377 58%,var(--lime) 58%)}
+.fumSplit,.fumSummary,.fumClient,.fumBid{display:grid;gap:var(--space);min-width:0}
+.fumSummary,.fumClient,.fumBid{grid-template-columns:minmax(0,1fr)}
+.fumSummary{container:fumSummary / inline-size}
+.fumClient{container:fumClient / inline-size}
+.fumBalances{grid-column:1/-1;display:flex;justify-content:space-between;margin-bottom:var(--space);white-space:nowrap}
+.fumBalances b{display:block;color:var(--cream);font:400 24px/1.25 var(--display);letter-spacing:0}
+.fumBalances b small{font:600 14px/1 var(--cond);color:var(--muted);text-transform:none}
+.fumBalances span:nth-child(2) b{color:var(--lime)}
+.fumDeal{
+ display:flex;align-items:center;justify-content:space-between;gap:7px;
+ background:linear-gradient(115deg,#ffd997 0%,#ffc77d 45%,#ffab71 100%);
+ border-left:4px solid var(--orange);box-shadow:0 2px 0 #03122466;
+ color:#101c30;padding:9px 13px;border-radius:2px
+}
+.fumDeal.won{background:linear-gradient(110deg,#b6fa84,#8ee3be);border-color:var(--aqua);padding-block:6px}
+.fumDeal.lost{background:linear-gradient(110deg,#ffbb99,#ef947d);border-color:#e66a5e}
+.fumDeal.lost strong{text-decoration:line-through}
+.fumDeal small{display:block;color:#27364a}
+.fumDeal b,.fumPanel .fumDeal strong{font:700 22px/1.1 var(--cond);color:#09192e;white-space:nowrap}
+.fumSummary .fumDeal b{white-space:normal}
+.fumSummary .fumDeal b span{white-space:nowrap}
+.fumPanel .fumDeal strong{display:flex;gap:3px;align-items:center;font:400 24px/1.16 var(--display)}
+.fumSummary .fumDeal.won strong{font:700 21px/1.1 var(--cond)}
+.fumClient .fumDeal b{font:400 24px/1.16 var(--display)}
+.fumClient .fumDeal>div+div{padding-left:12px;border-left:1.5px dashed #613b2980;text-align:right}
+.fumClient .fumDeal>div+div b{font:700 20px/1.1 var(--cond)}
+.fumDeal.fumIntro{background:linear-gradient(110deg,#b6f3ef,#84deed);border-color:#24b6ce}
+.fumNext{background:#102e36;border:1px solid #82ce9c;color:var(--lime);font:700 17px/1.1 var(--cond);min-height:44px}
+
+.fumList{display:grid;align-self:start;min-width:0;container:fumList / inline-size}
+.fumLine{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(52px,17cqw,65px) clamp(84px,27cqw,96px);align-items:center;column-gap:4px;
+ font:600 19px/1 var(--cond);min-height:var(--line);padding:0 9px;border-bottom:1px solid var(--edge)
+}
+.fumLine>:first-child,.fumLine [data-wait]{display:flex;align-items:center;gap:4px}
+.fumLine>b:first-child{font-size:clamp(14px,5.75cqw,19px);white-space:nowrap;gap:2px}
+.fumLine>:last-child{text-align:right}
+.fumLine [data-wait]{font-size:16px;color:var(--muted)}
+.fumLine.labels{min-height:22px;padding-bottom:5px}
+.fumLine.target{color:var(--lime);background:#a5f48015;box-shadow:inset 3px 0 var(--lime)}
+.fumLine.referred{color:#9befff;box-shadow:inset 3px 0 #9befff;background:#4bdfff15}
+.fumLine .up{color:var(--aqua)}
+.fumLine .down{color:#ffba97}
+.fumActions,.fumPicks,.fumDial{display:flex;align-items:center;gap:9px}
+.fumActions button,.fumPicks button,.fumDial button,.fumPanel .fumSubmit{
+ flex:1;padding:0 6px;border-radius:3px;background:#d1f6ff13;white-space:nowrap;
+ font:700 17px/1 var(--cond);letter-spacing:.02em;gap:6px
+}
+.fumActions button:first-child,.fumPanel .fumSubmit{
+ color:var(--navy);background:var(--lime);border-bottom:3px solid #78bc74;
+ box-shadow:0 3px #03122585
+}
+.fumPanel .fumSubmit{width:100%;font-size:21px;min-height:48px}
+.fumClosed{padding:10px 0}
+.fumClosed .fumLogo{margin-bottom:20px}
+.fumClosed b{display:flex;align-items:center;gap:8px;padding-top:12px;color:var(--lime)}
+.fumClosed .fumSubmit{margin-top:16px}
+.fumRenew{display:grid;align-items:center;grid-template-columns:auto 1fr;gap:12px}
+.fumRenew h2{margin:0 4px 7px 0;font-size:clamp(23px,4vw,36px)}
+.fumRenew .fumSubmit{grid-column:1/-1;margin:0}
+
+/* Il ritratto illustrato identifica il cliente. La foto sul biglietto
+   indica il compagno che può guadagnare l’extra. */
+.fumAsk,.fumOutcome,.fumTerms{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.fumPortrait{clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}
+.fumLine .fumPortrait{width:var(--face);height:var(--face);margin-right:2px}
+.fumName .fumPortrait{width:var(--portrait);height:var(--portrait);grid-row:1/-1}
+.fumName{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:2px 10px}
+.fumName div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.fumPanel .fumName h2{margin:0;font-size:min(8.5cqw,33px);line-height:1.04;white-space:nowrap}
+.fumName span{display:block;font:700 14px/1.2 var(--cond);letter-spacing:.04em;text-transform:uppercase;color:var(--aqua)}
+.fumName q{grid-column:2;font:600 17px/1.05 var(--cond);color:#e5edf1;quotes:'«' '»';text-wrap:pretty}
+.fumName q::before,.fumName q::after{color:#ffd7a3}
+.fumTerms{font:700 16px/1.12 var(--cond);color:var(--aqua);text-transform:uppercase;letter-spacing:.015em}
+.fumTerms span{display:flex;align-items:center;gap:4px;color:#ffd496;font-size:15px}
+.fumTerms i{font-style:normal}
+.fumPanel .fumRequest{
+ --accent:var(--aqua);--tint:#1d4655;--stroke:#4c8792;
+ display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;
+ color:var(--cream);background:linear-gradient(113deg,var(--tint),#123040 85%);
+ font:600 16px/1.1 var(--cond);text-transform:none;text-align:left;letter-spacing:0;
+ border-left:3px solid var(--accent);box-shadow:inset 0 0 0 1px var(--stroke);
+ border-radius:2px;min-height:46px;width:100%;padding:0 10px 0 2px
+}
+.fumPanel .fumPass{--accent:#9befff;--stroke:#508aaf;--tint:#284861}
+.fumRequest img{align-self:end;width:44px;height:auto;pointer-events:none}
+.fumClient .fumRequest img{width:48px}
+.fumRequest b,.fumPrize{font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.02em;color:var(--accent)}
+.fumRequest small{display:block;color:#f5f6f7;font-size:16px;line-height:1.1}
+.fumRequest span:nth-child(2){padding-block:4px}
+.fumRequest .fumPrize{white-space:nowrap;font-size:21px;text-align:right;letter-spacing:0}
+.fumPrize small{color:inherit;text-transform:uppercase;font-size:14px}
+.fumPrize svg{display:inline-block;vertical-align:-1px;margin-left:4px}
+.fumPanel button.fumRequest{box-shadow:inset 0 0 0 1px var(--accent),0 3px #040f2380}
+.fumPanel [data-push] .fumPrize small{background:var(--accent);color:var(--navy);padding:2px 6px;border-radius:2px}
+.fumPanel .matched .fumRequest,.fumPanel [data-push][aria-pressed=true]{--accent:var(--lime);--stroke:#b6fa84;--tint:#2a5a46}
+.fumAdvice div.fumRequest .fumPrize::before{content:'✓';margin-right:4px;font-size:.81em;visibility:hidden}
+.fumAdvice.matched div.fumRequest .fumPrize::before{visibility:visible}
+.fumAdvice>p{padding:9px 10px;background:#d1f6ff0b;border-left:2px solid #87acc3}
+
+.fumAsk #offer{color:var(--lime);font:400 34px/1.1 var(--display);white-space:nowrap}
+.fumAsk label{font-size:17px;color:var(--cream)}
+.fumAsk label small{display:block;color:#ffbb8b;text-transform:none;letter-spacing:0;font:600 15px/1.1 var(--cond)}
+.fumDial button{flex:0 0 44px;min-height:var(--dial);font:700 26px/1 Barlow,sans-serif}
+/* I due estremi corrispondono al centro del pomello da 24 px. */
+.fumRail{--tint:var(--lime);flex:1;position:relative;min-width:0}
+.fumRail[data-level=risk]{--tint:#ffd27b}
+.fumRail[data-level=stop]{--tint:#ff9b88}
+.fumRail::before,.fumRail::after{
+ content:'';position:absolute;top:calc(50% - 3px);inset-inline:12px;height:6px;border-radius:3px;
+ background:linear-gradient(to right,#628c85 var(--floor),#d39b55 var(--floor) var(--limit),#894f59 var(--limit))
+}
+.fumRail::after{background:linear-gradient(to right,var(--tint) var(--pos),transparent var(--pos))}
+.fumPanel #price{
+ touch-action:pan-y;
+ display:block;position:relative;z-index:1;margin:0;padding:0;width:100%;height:var(--dial);
+ appearance:none;-webkit-appearance:none;background:transparent;accent-color:var(--tint)
+}
+.fumPanel #price::-webkit-slider-runnable-track{background:transparent;height:6px}
+.fumPanel #price::-webkit-slider-thumb{
+ appearance:none;-webkit-appearance:none;width:24px;height:24px;border:3px solid var(--navy);
+ outline:2px solid var(--tint);background:var(--cream);border-radius:50%;margin-top:-9px
+}
+.fumPanel #price::-moz-range-track{background:transparent}
+.fumPanel #price::-moz-range-thumb{width:18px;height:18px;border:3px solid var(--navy);outline:2px solid var(--tint);background:var(--cream);border-radius:50%}
+.fumPicks button{font-size:16px;min-height:40px}
+.fumPicks button[aria-pressed=true]{color:var(--lime);background:#b6fa8410;box-shadow:inset 0 0 0 1px var(--lime)}
+.fumOutcome{font:700 17px/1.1 var(--cond)}
+.fumOutcome b{color:var(--lime)}
+.fumOutcome[data-risk=risk] b{color:#ffd27b}
+.fumOutcome:is([data-risk=stop],[data-risk=loss]),.fumBid:has([data-level=stop]) #offer{color:#ff9b88}
+.fumOutcome:is([data-risk=stop],[data-risk=loss]) b{color:inherit}
+.fumOutcome:is([data-risk=stop],[data-risk=loss])+.fumSubmit{background:#ffb184;border-color:#da7c55}
+
+/* Registro condiviso fra il telefono e la resa dei conti. */
+.fumMedals{color:var(--muted);font:600 16px/1.15 var(--cond)}
+.fumMedals summary{
+ color:var(--cream);cursor:pointer;line-height:var(--summary,38px);touch-action:manipulation;
+ border-block:1px solid var(--edge);text-transform:uppercase;font-weight:700;letter-spacing:.012em
+}
+.fumMedals summary::marker,.fumMedals summary b,.fumMedals .won{color:var(--lime)}
+.fumMedals summary b{float:right}
+.fumMedals div{display:flex;align-items:center;gap:6px;padding:4px 0}
+.fumResult{grid-column:1/-1;margin-top:8px}
+.fumMedals .fumReceipts{container:receipts / inline-size;clear:both;color:var(--cream);font:600 16px/1.2 var(--cond);font-variant-numeric:tabular-nums;margin:12px 0}
+.fumReceipts h3,.panel .fumReceipts h3{display:flex;justify-content:space-between;margin:0 0 7px;font:700 18px/1.1 var(--cond);color:var(--lime);text-transform:uppercase}
+.fumReceipts ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;list-style:none;margin:0 0 10px;padding:0}
+.fumReceipts li{display:grid;justify-items:center;gap:2px;background:#95c7ed14;border-top:2px solid #6cc9bb;padding:6px 1px}
+.fumReceipts li span{font-size:14px}
+.fumReceipts li b{font:400 18px/1.22 var(--display);color:var(--lime)}
+.fumReceipts small{font-size:13px;color:var(--muted)}
+.fumReceipts table{width:100%;border-collapse:collapse;text-align:left}
+.fumReceipts td,.fumReceipts th{white-space:nowrap;border-bottom:1px solid var(--edge);padding:5px 1px}
+.fumReceipts th{color:var(--muted);font-size:13px;text-transform:uppercase}
+.fumReceipts :is(td,th):nth-child(n+4){text-align:right}
+.fumReceipts td:last-child{color:var(--lime)}
+.fumReceipts td.fumReferred{color:var(--aqua)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes fumAgree{from{transform:translateY(3px) scale(.93)}50%{transform:scale(1.055)}}
+ .fumDeal[data-counter] div:first-child b,.matched .fumPrize{display:block;animation:fumAgree .19s ease-out}
+}
+
+@media(min-width:470px) and (orientation:landscape),(min-width:740px){
+ .panel.fumPanel{width:min(720px,100%);--space:12px;--pad:16px}
+ .fumBuyer .fumRound{display:flex;align-items:center;gap:12px}
+ .fumBuyer .fumRound span{font-size:16px}
+ [data-board] .fumHead{grid-template-columns:auto auto 1fr auto 40px}
+ .fumBalances{grid-row:1;grid-column:3;text-align:center;justify-content:space-evenly;gap:4px;margin:0}
+ .fumBalances b{font-size:20px;line-height:1.15}
+ .fumBalances span{font-size:13px}
+ .fumSplit{grid-template-columns:1fr 1.14fr;column-gap:22px}
+ .fumList{grid-column:2;grid-row:1/3}
+ .fumClient,.fumBid{align-content:space-between}
+ .fumSplit:has(.fumPass){--space:8px}
+}
+@media(max-height:790px) and (orientation:portrait){
+ .panel.fumPanel{--space:10px;--pad:16px}
+}
+@media(max-height:407px) and (orientation:landscape){
+ .panel.fumPanel{--space:9px;--pad:14px;--line:34px;--summary:34px}
+ .fumSplit:has(.fumPass){--space:6px}
+ .fumNext{min-height:41px}
+}
+@media(max-height:700px) and (orientation:portrait),(max-width:375px),(max-height:371px) and (orientation:landscape),(max-width:670px) and (orientation:landscape){
+ .panel.fumPanel{--space:8px;--pad:12px;--line:31px;--summary:34px;--head-gap:8px;--portrait:44px;--face:22px}
+ .fumPanel .fumLogo{font-size:27px}
+ .fumTrack{margin-top:6px}
+ .fumRound b,.fumRound span,.fumBuyer .fumRound span{font-size:13px}
+ .fumTime{font-size:18px}
+ .fumLine{font-size:17px;padding-inline:6px}
+ .fumLine.labels{font-size:13px;padding-bottom:3px}
+ .fumBalances b{font-size:19px}
+ .fumBalances b small{font-size:13px}
+ .fumDeal{padding:6px 9px}
+ .fumDeal b,.fumPanel .fumDeal strong,.fumClient .fumDeal b{font-size:20px}
+ .fumName{column-gap:6px}
+ .fumName span{font-size:13px}
+ .fumName q{font-size:15px}
+ .fumTerms{font-size:15px}
+ .fumTerms span,.fumAsk label small{font-size:14px}
+ .fumTerms span i{display:none}
+ .fumPanel .fumRequest{min-height:44px;gap:6px;padding-right:7px}
+ .fumPanel .fumRequest img{width:40px}
+ .fumRequest small{font-size:14px}
+ .fumRequest b{font-size:15px}
+ .fumRequest .fumPrize{font-size:18px}
+ .fumPanel [data-push] .fumPrize small{padding-inline:3px;font-size:13px}
+ .fumPanel .fumNext{min-height:40px;font-size:16px}
+ .fumPanel .fumMedals summary{font-size:15px}
+ .fumBid .fumPicks button,.fumActions button{font-size:15px}
+ .fumOutcome{font-size:16px}
+ .panel.fumPanel p{font-size:14px}
+ .fumSplit{column-gap:13px}
+}
+@media(max-width:670px){
+ .fumMedals .fumReceipts{font-size:14px}
+ .fumReceipts li b{font-size:15px}
+ .fumReceipts li span{font-size:13px}
+ .fumReceipts th{font-size:12px}
+}
+/* La colonna del nome deve restare intera anche con ritratto, stella
+   e conto alla rovescia. La lista è più stretta in orizzontale. */
+@container fumList (max-width:330px){
+ .fumLine{padding-inline:6px}
+ .fumLine.labels{font-size:13px;letter-spacing:.015em}
+}
+@container fumList (max-width:300px){
+ .fumLine{grid-template-columns:minmax(0,1fr) 52px 60px;--face:22px}
+ .fumLine.labels span span{display:none}
+}
+@container fumList (max-width:252px){
+ .fumLine{grid-template-columns:minmax(0,1fr) 45px 47px;column-gap:2px;font-size:15px}
+ .fumLine>b:first-child,.fumLine [data-wait]{gap:1px}
+ .fumLine .fumPortrait{margin:0}
+ .fumLine.labels{letter-spacing:0;font-size:12px}
+}
+@container receipts (max-width:280px){
+ .fumReceipts table{font-size:13px}
+ .fumReceipts th{font-size:11px}
+ .fumReceipts td:nth-child(3){white-space:normal}
+}
+@container receipts (max-width:225px){
+ .fumReceipts table,.fumReceipts li span{font-size:12px}
+ .fumReceipts th{font-size:10px}
+}
+@container fumClient (max-width:265px){
+ .fumName .fumPortrait{width:min(44px,var(--portrait));height:min(44px,var(--portrait))}
+ .fumName{column-gap:6px}
+ .fumName span{font-size:13px}
+ .fumTerms span i{display:none}
+ .fumClient .fumDeal>div+div{padding-left:6px}
+ .fumClient .fumIntro>div+div b{font-size:16px}
+ .fumClient .fumIntro{padding-inline:6px;gap:4px}
+ .fumClient .fumIntro small{font-size:12px}
+}
+@container fumView (orientation:landscape) or (max-width:295px) or (max-height:620px){
+ .fumSummary .fumDeal.won{padding-block:5px}
+ .fumSummary .fumDeal.won div{display:flex;align-items:center;gap:7px}
+ .fumSummary .fumDeal.won b{font-size:17px}
+ .fumSummary .fumDeal.won small{font-size:13px}
+}
+@media(max-width:350px){
+ .panel.fumPanel{--head-gap:6px}
+ .fumTime svg{display:none}
+ .fumRound span{font-size:12px}
+}
+@media(max-width:335px),(max-height:620px) and (orientation:portrait){
+ .panel.fumPanel{--space:6px;--pad:10px;--line:28px;--summary:32px}
+ .fumLine.labels{min-height:19px}
+ .fumSummary .fumDeal.won strong{font-size:18px}
+ .fumPanel .fumMedals summary{font-size:14px}
+ .fumAsk label{font-size:16px}
+}
+@media(max-height:359px) and (orientation:landscape){
+ .panel.fumPanel{--space:5px;--pad:8px;--line:30px;--dial:40px;--summary:31px;--head-height:36px}
+ .fumSplit:has(.fumPass){--space:5px}
+ .fumLine.labels{min-height:21px}
+ .fumBalances b{font-size:18px}
+ .fumSummary .fumDeal.won b,.fumSummary .fumDeal.won strong{font-size:16px}
+ .fumSummary .fumDeal.won svg{width:14px;height:14px}
+ .fumSummary .fumDeal.won small{font-size:12px}
+ .fumPanel .fumRequest{gap:5px}
+ .fumPanel .fumRequest img{width:36px}
+ .fumPanel .fumPass b{font-size:14px;letter-spacing:0}
+ .fumPanel .fumMedals summary{font-size:14px}
+ .fumPanel .fumSubmit{min-height:42px}
+ .fumActions button,.fumPicks button,.fumPanel .fumNext{min-height:38px}
+ .fumAsk #offer{font-size:30px}
+ .fumTrack{margin-top:4px}
+}
+@media(max-height:309px) and (orientation:landscape){
+ .panel.fumPanel{--space:3px;--pad:6px;--line:27px}
+ .fumSplit:has(.fumPass){--space:3px}
+ .fumLine.labels{min-height:18px;padding:0 5px}
+ .fumSummary .fumDeal.won{padding-block:3px}
+ .fumTrack{margin-top:1px}
+ .fumPanel .fumRequest{min-height:41px}
+}
+
+/* L’altezza utile esclude anche la tacca e la barra in basso. Mantieni
+   raggiungibili Mappa e Termina quando compare il Passaparola. */
+@container fumView (max-height:680px) and (orientation:portrait){
+ .panel.fumPanel:has([data-board]){--line:31px;--space:7px;--pad:12px;--face:22px}
+}
+@container fumView (max-height:620px) and (orientation:portrait){
+ .panel.fumPanel:has([data-board]){--line:27px;--space:5px;--pad:10px}
+}
+@container fumView (max-height:536px) and (orientation:portrait){
+ .panel.fumPanel:has([data-board]){--line:25px;--space:4px;--pad:7px}
+ .fumBalances span{display:flex;align-items:center;gap:3px;font-size:12px}
+ .fumBalances b{font-size:17px}
+ .fumBalances b small{font-size:12px}
+}
+
+/* La larghezza utile esclude le tacche laterali. */
+@media(orientation:landscape){
+ @container fumio (max-width:475px){
+  .fumHead{--head-gap:5px}
+  .fumRound span,.fumBalances span,.fumName span,.fumLine.labels{font-size:12px}
+  .fumTime svg,.fumMedals summary b span,.fumDeal.won svg,.fumRequest .fumPrize svg,.fumTerms i{display:none}
+  .fumLine>:first-child,.fumLine [data-wait]{gap:2px}
+  .fumLine{padding-inline:4px}
+  .fumLine [data-wait]{font-size:15px}
+  .fumName{--portrait:34px;column-gap:4px}
+  .fumName q,.fumTerms,.fumAsk label small{font-size:14px}
+  .fumTerms{letter-spacing:0}
+  .fumPanel .fumRequest{gap:4px;padding-right:5px}
+  .fumPanel .fumRequest img{width:32px}
+  .fumPanel .fumPass b,.fumPanel .fumRequest[data-do] b{font-size:13px;letter-spacing:0}
+  .fumPanel .fumRequest .fumPrize{font-size:16px}
+  .fumPanel [data-push] .fumPrize small{font-size:12px}
+  .fumSummary .fumDeal.won{padding-inline:6px}
+  .fumSummary .fumDeal.won div{gap:4px}
+ }
+}
+
+@container fumList (max-width:225px){
+ .fumList .fumLine{--face:20px;grid-template-columns:minmax(0,1fr) 44px 44px;column-gap:1px;padding-inline:3px}
+}
+@container fumSummary (max-width:285px){
+ .fumSummary .fumDeal b{font-size:17px}
+ .fumSummary .fumDeal{padding-inline:6px;gap:4px}
+ .fumSummary .fumPass .fumPrize small{font-size:12px}
+ .fumSummary .fumDeal.won b{font-size:15px;white-space:nowrap}
+ .fumSummary .fumDeal.won div{gap:4px}
+}
+@container fumSummary (max-width:225px){
+ .fumSummary .fumDeal.won div{display:block}
+ .fumSummary .fumDeal.won{padding-block:3px}
+ .fumSummary .fumNext{font-size:15px;padding-inline:4px}
+ .fumPanel .fumSummary .fumPass{padding-right:4px;gap:3px}
+ .fumPanel .fumSummary .fumPass img{width:30px}
+ .fumPanel .fumSummary .fumPass b{font-size:14px;letter-spacing:0;text-transform:none}
+ .fumSummary .fumPass small{font-size:12px}
+ .fumSummary .fumPass .fumPrize small{font-size:11px}
+}
+@container fumio (max-width:235px){
+ .fumHead{--head-gap:4px}
+ .fumPanel .fumLogo{font-size:23px}
+ .fumTime{font-size:16px}
+}
+@container fumView (max-height:490px) and (orientation:portrait){
+ .panel.fumPanel:has([data-board]){--pad:5px;--line:23px;--head-height:36px;--summary:28px;--space:3px;--face:20px}
+ [data-board] .fumTrack{margin-top:2px}
+}
+@container fumView (max-height:260px) and (orientation:landscape){
+ .panel.fumPanel:has([data-board]){--pad:4px;--line:25px;--head-height:32px;--summary:26px}
+ [data-board] .fumTrack{display:none}
+ [data-board] .fumSummary .fumDeal{padding-block:2px}
+ [data-board] .fumSummary .fumRequest span:nth-child(2){padding-block:1px}
+}
+
+/* Con sirena o voto aperti, le due azioni di emergenza hanno una loro
+   riga. Sul display corto la trattativa cede spazio prima ai comandi. */
+@container fumView (max-height:510px) and (max-width:445px){
+ .panel.fumBuyer{--pad:7px;--head-height:36px;--space:4px;--dial:38px;--portrait:34px}
+ .fumBuyer .fumTrack{margin-top:2px;height:3px}
+ .fumBuyer .fumAdvice p{padding:3px 4px;line-height:1.04}
+ .fumBuyer .fumName span{font-size:12px}
+ .fumBuyer .fumSubmit,.fumBuyer .fumPicks button{min-height:38px}
+ .fumBuyer .fumAsk #offer{font-size:26px}
+ .fumBuyer .fumAsk label{font-size:15px}
+ .fumBuyer .fumDeal{padding:4px 8px;min-height:32px}
+ @media(orientation:portrait){
+  .fumBuyer .fumDeal:not(.fumIntro) div{display:flex;align-items:center;gap:4px}
+ }
+ .fumBuyer .fumDeal div small{font-size:12px}
+ .fumBuyer .fumDeal div b{font-size:18px}
+ .fumBuyer .fumDeal svg{display:none}
+}
+@container fumView (max-height:412px) and (max-width:414px){
+ .panel.fumBuyer{--space:3px;--pad:5px;--head-gap:6px;--head-height:33px}
+ .fumBuyer .fumName q,.fumBuyer .fumTrack,.fumBuyer .fumAdvice>p,.fumBuyer .fumAsk label small{display:none}
+ .fumBuyer .fumName{gap:0 5px}
+ .fumBuyer .fumDial,.fumBuyer .fumSubmit{margin:0}
+ .fumBuyer .fumDeal>div+div{padding-left:5px}
+ .fumBuyer .fumDeal div small{font-size:11px;letter-spacing:0}
+ .fumBuyer .fumDeal strong{font-size:18px}
+ .fumBuyer .fumClient .fumDeal{padding:3px 4px;gap:4px}
+ .fumBuyer .fumClient .fumDeal b{font:700 17px/1 var(--cond)}
+ .fumBuyer .fumHead{margin-bottom:4px}
+ .fumBuyer .fumDeal b{line-height:1}
+}
+@container fumView (max-height:251px) and (min-width:415px){
+ .fumPanel.fumBuyer{--space:2px;--pad:4px;--head-height:28px;--dial:36px}
+ .fumBuyer .fumClient .fumRequest{min-height:36px}
+ .fumBuyer .fumClient .fumRequest img{width:31px}
+ .fumBuyer .fumClient .fumRequest span:nth-child(2){padding-block:0}
+ .fumBuyer .fumClient .fumRequest span:nth-child(2) small{font-size:13px}
+ .fumBuyer .fumHead{margin-bottom:2px}
+ .fumBuyer .fumLogo{font-size:24px}
+ .fumBuyer .fumTrack,.fumBuyer .fumAsk label small{display:none}
+ .fumBuyer .fumName{--portrait:30px}
+ .fumBuyer .fumDeal{padding:4px 6px}
+ .fumBuyer .fumAdvice p{padding:3px 6px}
+ .fumBuyer .fumAsk #offer{font-size:23px}
+ .fumBuyer .fumBid{grid-template-columns:1fr 1fr}
+ .fumBuyer .fumOutcome{grid-column:2;grid-row:1;align-items:end;flex-direction:column;justify-content:center;gap:0;line-height:1.03;font-size:13px}
+ .fumBuyer .fumDial,.fumBuyer .fumPicks,.fumBuyer .fumSubmit{grid-column:1/-1}
+ .fumBuyer .fumBid .fumAsk{justify-content:start;gap:8px}
+ .fumBuyer .fumAsk label{font-size:13px}
+ .fumBuyer .fumBid .fumSubmit{margin:0}
+ .fumBuyer .fumAsk label [data-stock]{font-size:14px}
+ .fumBuyer>.x{min-height:30px;width:32px}
+}
+
+
+@container fumView (max-height:349px) and (max-width:414px){
+ .fumBuyer .fumName{position:absolute;top:6px;left:6px;grid-template-columns:auto auto}
+ .fumBuyer .fumName .fumPortrait{width:24px;height:28px}
+ .fumBuyer .fumName div{display:block}
+ .fumBuyer .fumName h2{font-size:min(5.8cqw,20px)}
+ .fumBuyer .fumName span{font-size:11px}
+ .fumBuyer .fumLogo,.fumBuyer .fumRound span{display:none}
+ .fumBuyer .fumHead{grid-template-columns:1fr auto 40px;column-gap:4px}
+ .fumBuyer [data-buyer] .fumHead{margin-left:min(49cqw,165px)}
+ .fumBuyer .fumHead .fumRound b{font-size:12px}
+ .fumBuyer .fumTime{font-size:16px}
+ .fumBuyer .fumTime svg{display:none}
+ .fumBuyer .fumHead{margin-bottom:1px}
+ .fumBuyer .fumBid .fumPicks button,.fumBuyer .fumBid .fumSubmit{min-height:36px}
+ .fumBuyer .fumAsk #offer{font-size:23px}
+ .fumBuyer .fumRequest img{width:32px}
+ .fumBuyer .fumClient .fumRequest{min-height:38px}
+ .fumBuyer .fumRequest b,.fumBuyer .fumRequest small{font-size:14px}
+ .fumBuyer .fumRequest span:nth-child(2){padding-block:1px}
+}

@@ -1,0 +1,36 @@
+#overlay.album{
+ background:radial-gradient(ellipse at 50% 70%,#25475e,#0b1c2f 69%,#051020);
+ padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))
+}
+#overlay .panel.albumView{
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(7px,1.7vh,18px);
+ width:min(100%,1080px);height:100%;max-height:100%;border:0;background:none;
+ box-shadow:none;border-radius:0;padding:0;align-items:stretch;overflow:visible
+}
+.albumView :is(header,nav){display:flex;justify-content:space-between;align-items:center;gap:8px}
+.albumView nav{justify-content:center;gap:clamp(11px,3vw,34px)}
+.albumView :is(header,nav)>div{font:400 18px var(--display);text-align:center;line-height:1;text-transform:uppercase;letter-spacing:.025em}
+.albumView nav div{min-width:min(55vw,216px)}
+.albumView nav span{display:inline-block;margin-left:.72em;color:var(--aqua);font:700 16px var(--cond)}
+.albumView header small{font:700 14px var(--cond);color:var(--orange);letter-spacing:.08em}
+#overlay .albumView h2{font-size:clamp(23px,3.8vh,38px);margin:2px 0 0}
+#overlay .albumView :is(button,a){
+ display:flex;align-items:center;justify-content:center;gap:6px;margin:0;
+ padding:8px 14px;min-height:44px;background:#1a3e55;border:1px solid #78b9d474;
+ color:var(--cream);font:700 16px var(--cond);letter-spacing:.022em;
+ text-transform:uppercase;border-radius:3px;text-decoration:none
+}
+#overlay .albumView a{background:var(--aqua);color:#082338;gap:4px}
+#overlay .albumView a[aria-disabled=true]{opacity:.64;pointer-events:none}
+#overlay .albumView :is(button,a):active{transform:translateY(2px)}
+.albumView figure{margin:0;min-height:0;display:grid;grid-template-rows:100%}
+.albumView img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 6px #0006);-webkit-touch-callout:default;user-select:auto}
+@media(max-width:490px),(max-height:345px){
+ #overlay .albumView :is(button,a){font-size:14px;padding:6px 9px;min-width:44px}
+ .albumView :is(header,nav)>div{font-size:16px}
+ .albumView a span,.albumView header small{display:none}
+}
+@media(max-width:359px){
+ #overlay .albumView h2{font-size:20px}
+ .albumView nav span{margin-left:5px;font-size:13px}
+}

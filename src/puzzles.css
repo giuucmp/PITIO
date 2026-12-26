@@ -1,0 +1,111 @@
+.pzl-shell {
+  position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;overflow:hidden;
+  pointer-events:auto;touch-action:none;text-align:left;color:var(--cream);
+  padding:var(--top) var(--right) var(--bottom) var(--left);
+  background:radial-gradient(ellipse at 68% 48%,#13435ab8,#091328ed 60%,#070d1df7);
+}
+.pzl-shell::before {
+  content:"";position:absolute;inset:-70%;z-index:-1;transform:rotate(-12deg);
+  background:repeating-linear-gradient(#89ceff0e 0 1px,transparent 1px 42px),
+             repeating-linear-gradient(90deg,#89ceff0e 0 1px,transparent 1px 42px);
+}
+.pzl-layout {
+  --pzl-size:min(43vw,70vh,370px);
+  display:grid;width:min(94%,820px);grid-template-columns:1fr var(--pzl-size);
+  grid-template-areas:"lead stage" "controls stage";gap:clamp(16px,4vh,30px) 6%;align-items:center;
+}
+.pzl-lead {grid-area:lead;align-self:end}
+.pzl-tag {display:flex;align-items:center;gap:12px;font:700 clamp(14px,1.8vw,19px)/1 var(--cond);text-transform:uppercase;letter-spacing:.065em}
+.pzl-tag span {flex-shrink:0;display:inline-flex;align-items:center;gap:7px;background:var(--orange);color:var(--navy);padding:5px 10px;transform:skew(-7deg)}
+.pzl-tag strong {font-weight:600;letter-spacing:.04em}
+.pzl-title {
+  color:var(--cream);font:400 clamp(38px,6.8vw,76px)/1.07 var(--display);text-transform:uppercase;
+  transform:skew(-7deg);text-shadow:0 .038em #af724d,2px .087em var(--navy);margin:16px 0 14px;
+}
+.pzl-tip {font:500 clamp(15px,2.1vw,20px)/1.18 Barlow,sans-serif;max-width:29ch;color:#fff4df}
+.pzl-controls {grid-area:controls;align-self:start}
+.pzl-meter {display:flex;gap:5px;max-width:240px}
+.pzl-meter i {height:7px;flex:1;background:#344a61;transform:skew(-16deg)}
+.pzl-meter .pzl-lit {background:var(--aqua)}
+.pzl-state {
+  margin:8px 0;color:var(--aqua);text-transform:uppercase;letter-spacing:.065em;
+  font:700 clamp(16px,2.2vw,22px)/1.05 var(--cond);
+}
+.pzl-actions {display:flex;align-items:center;gap:clamp(5px,1.8vw,22px);min-height:48px}
+.pzl-actions .pzl-action {
+  min-width:clamp(134px,19vw,196px);min-height:46px;transform:skew(-7deg);padding:4px 14px;
+  color:var(--navy);background:var(--orange);box-shadow:0 4px #a63620,0 6px var(--navy);
+  font:400 clamp(17px,2.3vw,23px)/1 var(--display);letter-spacing:.046em;
+}
+.pzl-actions .pzl-quit {font:700 clamp(15px,1.9vw,19px)/1 var(--cond);gap:4px;padding:0 4px;color:var(--cream)}
+.pzl-stage {grid-area:stage;position:relative;width:var(--pzl-size);height:var(--pzl-size);font-size:var(--pzl-size)}
+.pzl-stage::before {
+  content:"";position:absolute;inset:-4%;z-index:-1;
+  background:radial-gradient(circle,#17385690,transparent 70%);
+}
+.pzl-tiles,.pzl-chart {display:grid;align-items:stretch;width:100%;height:100%;gap:.036em;grid-template-columns:repeat(2,1fr)}
+.pzl-stage button {
+  position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;padding:0;min-height:0;
+  border:1px solid #6889a0;background:linear-gradient(130deg,#244262,#0e203c);
+  color:var(--cream);border-radius:8%;box-shadow:0 4px #061124;
+}
+.pzl-tiles .pzl-pad:disabled {opacity:1}
+.pzl-pad b {position:absolute;bottom:7%;right:10%;font:400 calc(var(--pzl-size)*.067) var(--display);opacity:.7}
+.pzl-pad svg {width:calc(var(--pzl-size)*.19);height:calc(var(--pzl-size)*.19);stroke-width:1.75}
+.pzl-tiles .pzl-on {background:var(--aqua);border-color:#eaffff;color:var(--navy);box-shadow:0 4px #398b95,0 0 25px #7cefe143}
+.pzl-tiles .pzl-wrong {background:var(--orange);color:var(--navy)}
+.pzl-stage .pzl-face {
+  border-radius:50%;width:100%;height:100%;background:radial-gradient(circle,#18385a,#091831 74%);
+  box-shadow:inset 0 0 0 3px #08142b,0 7px #081226,0 0 33px #5fe6d724;
+}
+.pzl-face svg,.pzl-tile svg {position:absolute;inset:0;width:100%;height:100%}
+.pzl-face:active {scale:1}
+.pzl-counter {font:400 calc(var(--pzl-size)*.21)/1 var(--display);text-shadow:0 3px #030e24}
+.pzl-chart {gap:.012em;grid-template-columns:repeat(3,1fr)}
+.pzl-chart .pzl-tile {overflow:hidden;box-shadow:none;border-color:#446580;color:#f6e2bb}
+.pzl-tile svg {transition:transform .15s ease-out;pointer-events:none}
+.pzl-tile::after {
+  content:"";width:12%;height:12%;position:absolute;right:9%;bottom:9%;
+  border-right:2px solid #a3bcce66;border-bottom:2px solid #a3bcce66;
+}
+.pzl-chart .pzl-joined {background:#12384b;color:var(--aqua);border-color:#54b9b1}
+.pzl-harbor {
+  position:relative;display:grid;place-items:center;background:var(--orange);border-radius:8%;color:var(--navy);
+}
+.pzl-harbor:first-child {background:var(--aqua)}
+.pzl-harbor svg {width:48%;height:48%}
+.pzl-harbor span {position:absolute;width:100%;height:100%}
+.pzl-harbor span::after {content:"";position:absolute;top:0;left:44.5%;width:11%;height:19%;background:currentColor}
+.pzl-harbor.pzl-joined {background:var(--aqua);color:var(--navy)}
+.pzl-shell[data-phase="failed"] .pzl-state {color:#ff9159}
+.pzl-shell[data-phase="failed"] .pzl-stage {opacity:.78}
+.pzl-shell[data-phase="won"] .pzl-stage {filter:drop-shadow(0 0 18px #65ffe580)}
+.pzl-shell[data-phase="won"] .pzl-state {font-size:1.55rem}
+.pzl-shell[data-phase="failed"] .pzl-stage,.pzl-shell[data-phase="won"] .pzl-stage {pointer-events:none}
+@media (orientation:landscape) and (max-height:465px) {
+  .pzl-layout {--pzl-size:min(75vh,41vw);width:min(96%,710px);gap:13px 5%}
+  .pzl-title {font-size:min(7vw,14vh);margin:9px 0 11px}
+  .pzl-tag {font-size:14px;gap:9px}
+  .pzl-tip {font-size:15px}
+  .pzl-state {margin:6px 0}
+  .pzl-actions {min-height:44px;gap:9px}
+  .pzl-actions .pzl-action {min-height:42px}
+}
+@media (orientation:portrait), (max-width:555px) and (min-height:500px) {
+  .pzl-layout {
+    --pzl-size:min(73vw,41vh,340px);
+    grid-template-columns:1fr;grid-template-areas:"lead" "stage" "controls";
+    justify-items:center;gap:clamp(13px,3.8vh,30px);text-align:center;width:100%;
+  }
+  .pzl-tag,.pzl-actions {justify-content:center}
+  .pzl-title {margin:11px 0 12px;font-size:min(12vw,6.2vh,63px)}
+  .pzl-tip,.pzl-meter {margin-inline:auto}
+  .pzl-actions {gap:18px}
+  .pzl-controls {width:100%}
+}
+@media (orientation:portrait) and (max-height:600px) {
+  .pzl-layout {gap:14px;--pzl-size:min(65vw,37vh)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .pzl-tile svg {transition:none}
+}

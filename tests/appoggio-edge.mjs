@@ -1,0 +1,51 @@
+import {tour,tap,visible} from './viaggio-edge.mjs'
+import assert from 'node:assert/strict'
+await tour('appoggio',async({phone,shot,server})=>{
+ const solo=await phone(844,390)
+ for(const id of ['barbara','miky','kate','giuseppe']){
+  if(id==='giuseppe'){
+   await tap(solo,'crew');await tap(solo,'call:barbara')
+   await solo.waitForFunction(()=>qa.g.player.id==='barbara')
+   await solo.setViewportSize({width:390,height:844})
+  }
+  await tap(solo,'crew')
+  assert.equal(await solo.locator('[data-assist]').count(),3)
+  await shot(solo,'prima-'+id)
+  const before=await solo.evaluate(()=>qa.g.player.id)
+  await tap(solo,'support:'+id)
+  await solo.waitForFunction(id=>qa.g.s.heroes.find(h=>h.id===id).fx>0,id)
+  assert.equal(await solo.evaluate(()=>qa.g.player.id),before)
+  await solo.waitForTimeout(600)
+  await shot(solo,'copertura-'+id)
+ }
+ assert.ok(await solo.evaluate(()=>qa.g.s.radar&&qa.g.sharedRadar))
+ await tap(solo,'crew')
+ assert.equal(await solo.locator('[data-assist]:disabled').count(),3)
+ await shot(solo,'ricarica')
+ await solo.close()
+ const [a,b]=await Promise.all([phone(844,390,false),phone(390,844,false)])
+ await tap(a,'online');await tap(a,'host')
+ await visible(a,'.seat.me')
+ const room=server.hub.rooms.get(await a.locator('.ticketCode b').innerText())
+ const join=async p=>{
+  await tap(p,'online');await p.fill('#invite',room.code);await p.tap('#joinForm button')
+ }
+ await join(b);await visible(b,'.seat.me')
+ await tap(a,'departGroup');await visible(a,'#film');room.update(60)
+ await Promise.all([a,b].map(p=>visible(p,'#hud')))
+ await tap(a,'crew');await tap(b,'crew')
+ for(const p of [a,b])assert.deepEqual(await p.locator('[data-assist]').evaluateAll(list=>list.map(e=>e.dataset.assist)),['miky','kate'])
+ await tap(a,'support:kate')
+ await b.waitForFunction(()=>qa.g.s.decoy&&document.querySelector('[data-assist=kate]')?.disabled)
+ await shot(b,'in-squadra')
+ await tap(b,'support:miky')
+ await Promise.all([a,b].map(p=>p.waitForFunction(()=>qa.g.s.decoy&&qa.g.s.heroes.find(h=>h.id==='miky').fx>0)))
+ await tap(a,'power')
+ await b.waitForFunction(()=>qa.g.s.heroes.find(h=>h.id==='giuseppe').fx>0)
+ await tap(b,'phone');await tap(b,'radar')
+ await b.waitForFunction(()=>qa.g.s.radar)
+ assert.ok(await b.evaluate(()=>qa.g.sharedRadar))
+ assert.equal(await b.evaluate(()=>qa.g.player.id),'barbara')
+ await shot(b,'termica-condivisa')
+ console.log('Quattro poteri da remoto in singolo, due compagni IA condivisi in rete, radar di Giuseppe ricevuto da Barbara.')
+})

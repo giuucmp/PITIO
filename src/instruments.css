@@ -1,0 +1,322 @@
+/* Le stesse misure tengono liberi i margini di HUD, avvisi e voti.
+   #snack e #teamVote restano utilizzabili anche fuori dal gioco. */
+#hud,#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{
+ --head:61px;--dial:44px;--reading:min(34vw,252px);--radar:clamp(105px,19vmin,181px);
+ --notice:calc(var(--top) + var(--dial) + 7px)
+}
+#hud #status{display:grid;grid-template-columns:1fr;grid-template-rows:auto 3px auto;align-content:center;justify-items:stretch;gap:3px;min-width:0;width:183px;max-width:38vw;height:var(--head);padding:4px 8px 5px 5px;text-align:left;background:linear-gradient(100deg,#08152af2 58%,#0a1a2fda);font:700 16px/1 var(--cond);letter-spacing:.025em;box-shadow:0 3px 12px #0208184a}
+#status #who{gap:6px;line-height:1.04}
+#who img{width:33px;height:33px;object-fit:cover;background:linear-gradient(145deg,#359b9899,#18587833);border-radius:1px}
+#who small{display:block;color:#b9cfdf;font:600 12px/1.1 var(--cond);white-space:nowrap;letter-spacing:.025em}
+#who .heroName{min-width:0}
+#who .loot{display:grid;margin-left:auto;justify-items:end;padding-left:7px;border-left:1px solid #acdbf044;color:var(--cream)}
+#who .loot small{color:#e2eff7;letter-spacing:.04em}
+#who .loot b{display:flex;align-items:center;gap:3px;line-height:1.04;font-size:1.14em;letter-spacing:0;white-space:nowrap}
+#who .cash{position:absolute;right:8px;bottom:4px;color:#ffda8b;font-weight:700;line-height:1}
+#crewTask{position:absolute;right:7px;bottom:4px;color:#88fff0;font:600 12px/1 var(--cond);letter-spacing:0;text-transform:none;white-space:nowrap}
+#status:has(#crewTask:not([hidden])) #deck{padding-left:0;letter-spacing:.025em}
+#status .heat{height:3px;margin:0;background:#f8716945}
+#status .heat span{transition:width .12s}
+#hud #status.danger{border-left-color:#ff7355;background:#411d23f2}
+#status.enough .loot b,#status.enough .loot svg{color:#acf489}
+#status #deck{justify-self:start;padding:0 2px;color:#dcf7fd;font:600 12px/1 var(--cond);letter-spacing:.09em;white-space:nowrap}
+#status.danger #deck{color:#ffb68f}
+/* Anche quando un voto o un dialogo passa davanti all'arco centrale,
+   il verso della minaccia resta accanto al livello d'allerta. */
+#warningArc:not([hidden])~#status #deck:after{content:'';display:inline-block;width:9px;height:9px;margin-left:5px;background:currentColor;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);transform:rotate(var(--bearing))}
+
+/* L'indizio occupa una sola riga finché non viene aperto o fissato.
+   La direzione rimane leggibile anche quando il titolo va a capo. */
+#hud #clue{--tone:var(--aqua);position:absolute;top:calc(var(--top) + var(--head) + 6px);left:var(--left);padding:0 9px;background:linear-gradient(105deg,#07172ef2,#061829db);box-shadow:0 2px 6px #0209193d;border:0;border-left:3px solid var(--tone);font:700 15px/1 var(--cond);letter-spacing:.015em;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:5px;row-gap:0;align-items:center;min-height:40px;width:fit-content;max-width:var(--reading);text-align:left;text-shadow:0 1px 3px #010817}
+#hud #clue.urgent{--tone:#ff9867;background:#39181df2}
+#hud #clue.pinned{--tone:#ffe063}
+#hud #clue[data-do="storyGuide"]{--tone:#88fff0;background:linear-gradient(108deg,#072838f7,#081b30e6)}
+#clueText{display:flex;align-items:center;gap:5px;padding-block:6px}
+#clueText b{line-height:1.07;overflow-wrap:anywhere}
+#clueArrow,#clueText svg{color:var(--tone)}
+#clueArrow{display:grid;place-items:center}
+#clueArrow svg{stroke-width:2.6}
+#clueRoute{grid-column:1/-1;color:var(--tone);font:600 13px/1.05 var(--cond);padding-top:6px;letter-spacing:.045em}
+#clueRoute:before{content:'';display:inline-block;width:6px;height:6px;margin:0 7px 1px 2px;border:1.5px solid currentColor;transform:rotate(45deg)}
+#clue small{padding:0 0 7px;grid-column:1/-1;color:#e3eff5;text-transform:none;font:500 13px/1.16 Barlow;letter-spacing:0;overflow-wrap:anywhere;text-wrap:pretty}
+#clue[aria-expanded=false] small{display:none}
+/* La fascia di tocco è alta almeno 44 px anche con una sola riga. */
+#hud #clue:after{content:'';position:absolute;inset:calc(50% - 22px) 0}
+#hud #clue[aria-expanded=true]{width:245px}
+#hud #clue[aria-expanded=true][data-do=storyGuide]{width:fit-content;min-width:min(183px,var(--reading))}
+
+/* Stato e ritorno visivo dei due pollici. Il pomello sotto il dito
+   segue l'evento senza transizione. Solo il rientro è animato. */
+#hud #joy{background:radial-gradient(circle,#0c233859,#08112438);box-shadow:inset 0 0 9px #07162f59}
+#joy b{background:linear-gradient(#fff7df99,#e9e9cf69);transition:transform .11s ease-out}
+#hud #joy.engaged{border-color:#9cfff2b8}
+#joy.engaged i{border-color:#95fbe092}
+#joy.engaged b{transition:none;border-color:#dbfff5;background:linear-gradient(#b8fff3ce,#55c9b9ba);box-shadow:0 3px 9px #04122675}
+#hud button:active{scale:1;box-shadow:inset 0 0 0 2px #fff3ccad}
+#hud #buttons button:active,#hud #quick button:active{box-shadow:inset 0 0 0 2px #fff3ccef,0 0 10px #0210236b}
+#hud #buttons button svg,#hud #quick button svg{transition:transform .1s ease-out}
+#hud #buttons button:active svg,#hud #quick button:active svg{transform:scale(.88)}
+#hud.detained #joy,#hud.detained #buttons .power,#hud.detained #buttons .sneak{visibility:hidden}
+#hud.detained .interact,#prompt.rescue{background:#ff8952;color:#101424;text-shadow:none}
+#hud #prompt{width:max-content;padding-inline:12px;line-height:1.08;overflow-wrap:anywhere}
+#prompt[data-kind="call"],#prompt[data-kind="light"],#prompt[data-kind="power"]{border-bottom-color:var(--aqua)}
+#prompt[data-kind="cooldown"],#prompt[data-kind="gear"],#prompt[data-kind="later"]{border-bottom-color:#ffd174;color:#ffd88d}
+#prompt[data-kind="story"]{border-bottom-color:#88fff0;color:#affff5;background:#092332f2}
+#buttons .interact.story{background:#88fff0;color:#041c2b;border-color:#d6fffc}
+#buttons .power:before{content:'';position:absolute;inset:-1.6px;pointer-events:none;border-radius:100%;background:conic-gradient(#67e6cf var(--ready),#283c5573 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px))}
+#buttons .power.waiting{opacity:.9;color:#ccdaea}
+#buttons .power.waiting:before{background:conic-gradient(#f9cc83 var(--ready),#283c5573 0)}
+#buttons .power small{font-size:12px;line-height:1;text-shadow:0 1px 3px #020a18}
+#buttons .power:not(.powerOn){background:#07162ac9}
+#buttons .power.waiting.canRest{opacity:1;color:#ffe4a3;border-color:#ffc473;background:#30251af2;gap:1px}
+#buttons .power.canRest svg{width:18px;height:18px;margin-top:-4px}
+#buttons .power.canRest small{font-size:clamp(11px,calc(var(--sz)*.21),14px);letter-spacing:0;text-transform:none;white-space:nowrap}
+#hud #voyage{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:16px;min-width:137px;padding:8px 13px 10px;background:linear-gradient(#071226ec,#0a1b30d1)}
+#hud #voyage #dest{font-size:13px}
+#hud #voyage #clock{margin-bottom:3px}
+#hud #quick{gap:5px}
+#hud #quick .round{position:relative;width:var(--dial);height:var(--dial);min-height:var(--dial)}
+#hud #quick .round:after{content:'';position:absolute;inset:calc((var(--dial) - 46px)/2) -2px}
+#quick [data-do=ping]{border-color:#7ceae2;color:#85eae3}
+#hud #sonar{top:var(--notice)}
+#hud #sonar canvas{width:var(--radar)}
+
+/* Il voto ha tasti propri. Gli avvisi e il parlato lasciano passare il
+   trascinamento della visuale. Nessuna delle tre fasce sostituisce la guida. */
+#snack{top:calc(var(--top) + 63px);max-width:min(40vw,480px)}
+#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{
+ top:var(--notice);max-width:calc(100vw - var(--left) - var(--right));font-size:16px;line-height:1.12
+}
+#hud:not([hidden])~#snack{box-shadow:0 2px var(--orange);padding:6px 10px;background:#081830ed}
+body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{gap:6px;padding:4px 8px;line-height:1.05;border-bottom-width:2px}
+body:not(.waitingForTeam) #hud:not([hidden])~#teamVote button{padding-inline:10px;min-width:44px}
+#voiceText{position:absolute;left:50%;bottom:calc(var(--bottom) + 3vh + 54px);transform:translateX(-50%);width:max-content;max-width:min(43vw,560px);color:var(--cream);background:#071226ed;font:600 clamp(16px,2.4vmin,22px)/1.16 var(--cond);text-transform:none;text-align:center;letter-spacing:0;padding:6px 11px;pointer-events:none}
+#voiceText b{font-weight:700;color:#ffc372;text-transform:uppercase;letter-spacing:.035em;margin-right:.31em}
+#voiceText,#hud:not([hidden])~#snack,#hud #prompt{text-wrap:balance}
+#hud:not([hidden])~#teamVote:not([hidden])~#snack{top:calc(var(--notice) + 63px)}
+@media(min-width:1000px){
+ #snack{top:calc(var(--top) + 78px)}
+ #hud,#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{--head:73px;--dial:50px;--reading:304px}
+ #hud #status{width:210px;font-size:19px}
+ #status #deck,#who small,#crewTask{font-size:14px}
+ #who img{width:39px;height:39px}
+ #hud #clue{font-size:17px}
+ #hud #clue[aria-expanded=true]{width:282px}
+ #hud #clue small,#clueRoute{font-size:14px}
+ #hud #voyage{padding:11px 22px;font-size:18px}
+ #hud #voyage #dest{font-size:15px}
+ #hud:not([hidden])~#snack{font-size:18px}
+}
+@media(orientation:landscape){
+ #hud{display:flex;justify-content:flex-end;align-items:flex-start;gap:7px;padding:var(--top) var(--right) 0 0}
+ #hud #quick,#hud #voyage{position:static}
+ /* Riserva un raggio di tocco al simbolo sopra i pacchi sulla scala. */
+ #hud:has(#prompt[data-kind=seal]:not([hidden])) #clue{max-width:min(var(--reading),230px - var(--left))}
+ #hud #voyage{transform:none;min-height:var(--dial);padding:3px 12px 4px}
+ #hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{
+  --start:calc(var(--left) + var(--reading) + 8px);--end:calc(var(--right) + var(--radar) + 10px);
+  left:var(--start);right:var(--end);margin-inline:auto;transform:none;
+  max-width:min(480px,100vw - var(--start) - var(--end))
+ }
+}
+/* Con abbastanza spazio la ricevuta resta nella testata, sopra i cartelli. */
+@media(orientation:landscape) and (min-width:840px){
+ #hud:not([hidden])~#snack,#hud:not([hidden])~#teamVote:not([hidden])~#snack{
+  --start:calc(var(--left) + 190px);--end:calc(var(--right) + 343px - var(--pingSpace,0px) - var(--lightSpace,0px));
+  top:var(--top);font-size:clamp(14px,(100vw - var(--start) - var(--end)) * .07,15px);padding:5px 8px
+ }
+ #hud:not(.teamPlay)~#snack{--pingSpace:calc(var(--dial) + 5px)}
+ #hud:has(#quick [data-do=light][hidden])~#snack{--lightSpace:calc(var(--dial) + 5px)}
+ body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{top:calc(var(--top) + var(--head) + 6px)}
+}
+@media(orientation:landscape) and (min-width:1000px){
+ #hud:not([hidden])~#snack,#hud:not([hidden])~#teamVote:not([hidden])~#snack{--start:calc(var(--left) + 220px);--end:calc(var(--right) + 385px - var(--pingSpace,0px) - var(--lightSpace,0px));font-size:18px}
+}
+@media(orientation:landscape) and (max-width:720px){
+ #hud,#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{
+  --head:54px;--dial:42px;--right:max(10px,env(safe-area-inset-right));--reading:30vw;--radar:90px
+ }
+ #hud #status{width:154px;font-size:14px;padding:4px 6px 5px 3px;gap:2px}
+ #status #deck,#who small{font-size:11px}
+ #status #who{gap:4px}
+ #who .loot{padding-left:4px}
+ #who img{width:29px;height:30px}
+ #hud #clue{font-size:14px;padding:0 6px;column-gap:3px}
+ #hud #clue small,#clueRoute{font-size:12px}
+ #hud #quick{gap:4px}
+ #hud #quick svg{width:21px}
+ #hud #voyage{min-width:124px}
+ #hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{font-size:15px;padding:4px 7px}
+ body:not(.waitingForTeam) #hud:not([hidden])~#teamVote button{padding-inline:8px}
+ #voiceText{font-size:15px;max-width:calc(100vw - var(--left) - var(--right) - 242px);padding:4px 7px}
+}
+@media(orientation:landscape) and (max-width:539px){
+ #hud,#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{
+  --left:max(10px,env(safe-area-inset-left));--dial:39px;--reading:max(154px,30vw)
+ }
+ #hud #quick{gap:3px}
+ #hud #voyage{min-width:100px;padding-inline:7px;font-size:14px}
+ #hud #voyage #dest{font-size:11px}
+ #hud #prompt{padding-inline:7px}
+ body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{font-size:14px;gap:4px}
+ #hud:not([hidden])~#teamVote:not([hidden])~#snack{top:calc(var(--notice) + 77px)}
+}
+@media(orientation:landscape) and (max-height:329px){
+ #hud,#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{--top:max(8px,env(safe-area-inset-top))}
+ #hud #clue{top:calc(var(--top) + var(--head) + 4px);font-size:13px}
+ #clueText{padding-block:4px}
+ #hud #clue small{padding-bottom:5px;line-height:1.1}
+ #clueRoute{padding-top:4px}
+ #hud:not([hidden])~#snack{font-size:14px;line-height:1.08}
+ #voiceText{bottom:calc(var(--bottom) + 3vh + max(50px,var(--sz)));font-size:14px}
+}
+@media(orientation:landscape) and (max-width:839px) and (max-height:360px){
+ #hud:not([hidden])~#teamVote:not([hidden])~#snack{--end:calc(var(--right) + clamp(116px,17vw,136px))}
+}
+/* Con la barra del browser aperta restano anche solo 249 px di altezza.
+   Prima si riducono le cornici, poi si usa il margine sotto i comandi. */
+@media(orientation:landscape) and (max-height:305px){
+ #hud{--sz:49px;--stick:94px;--radar:clamp(70px,(100vh - var(--bottom) - 193px)*1.4,90px);--bottom:max(8px,env(safe-area-inset-bottom))}
+ #hud #clue small{padding-bottom:3px;line-height:1.04}
+ #clueRoute{padding-top:2px}
+ #clueText{padding-block:2px}
+ #voiceText{line-height:1.05;padding-block:3px}
+ #hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{font-size:14px;padding-block:2px}
+}
+@media(orientation:landscape) and (min-width:540px) and (max-width:839px) and (max-height:305px){
+ #hud:not([hidden])~#teamVote:not([hidden])~#snack{top:calc(var(--notice) + 52px)}
+}
+@media(orientation:landscape) and (max-height:267px){
+ #hud,#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{--top:max(4px,env(safe-area-inset-top))}
+ #hud{--sz:48px;--radar:clamp(70px,(100vh - var(--bottom) - 181px)*1.4,90px)}
+ #hud #clue{top:calc(var(--top) + var(--head) + 2px)}
+ #hud #clue small{padding-bottom:2px;line-height:1}
+ #clueRoute{line-height:1}
+ #hud #buttons,#hud #joy,#hud #prompt{bottom:var(--bottom)}
+ #voiceText{bottom:calc(var(--bottom) + 48px)}
+ #hud:not([hidden])~#teamVote:not([hidden])~#snack{--end:calc(var(--right) + 109px);padding-inline:3px}
+}
+@media(orientation:portrait){
+ #snack{top:calc(var(--top) + 112px);max-width:90vw;font-size:16px}
+ #hud,#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{
+  --head:59px;--left:max(10px,env(safe-area-inset-left));--right:max(10px,env(safe-area-inset-right));
+  --notice:calc(var(--top) + 192px)
+ }
+ #hud #status{max-width:55vw;width:174px;font-size:15px}
+ #hud #quick{right:var(--right);gap:4px}
+ #hud #voyage,#hud:has(#who svg) #voyage,#hud:has(#quick [data-do=light]:not([hidden])) #voyage{min-width:unset;display:flex;flex-direction:row;align-items:center;gap:8px;left:var(--left);top:calc(var(--top) + var(--head) + 2px);height:27px;transform:none;width:174px;max-width:55vw;clip-path:none;border-left:3px solid #6aa3cf;padding:0 4px;justify-content:flex-start;font-size:14px}
+ #hud #clock,#hud #voyage #clock{gap:4px;margin:0;padding-left:1px}
+ #clock svg{width:14px}
+ #hud #voyage #dest,#hud:has(#who svg) #voyage #dest{font-size:12px;letter-spacing:.025em}
+ #hud #clue{top:calc(var(--top) + var(--head) + 35px);max-width:calc(100vw - var(--left) - var(--right));font-size:15px}
+ #hud #clue[aria-expanded=true][data-do=storyGuide]{min-width:min(174px,100vw - var(--left) - var(--right) - var(--radar) - 10px);max-width:245px}
+ #hud #sonar{top:calc(var(--top) + var(--dial) + 8px)}
+ #hud:has(#sonar:not([hidden])) #clue{max-width:calc(100vw - var(--left) - var(--right) - var(--radar) - 10px)}
+ #hud #prompt{bottom:calc(var(--bottom) + 3vh + var(--sz)*2.65)}
+ #voiceText{max-width:min(540px,100vw - var(--left) - var(--right));bottom:calc(var(--bottom) + 3vh + var(--sz)*2.65 + 52px)}
+ #hud:not([hidden])~#snack{max-width:min(420px,100vw - var(--left) - var(--right))}
+}
+@media(orientation:portrait) and (max-width:386px){
+ #hud{--dial:40px}
+ #status #who{gap:3px}
+ #who .loot{padding-left:4px}
+ #who img{width:28px;height:29px}
+ #hud #status,#hud:has(#who svg) #voyage{width:158px;font-size:14px}
+ #hud #quick svg{width:21px}
+ #hud #quick{gap:3px}
+ #hud:has(#who svg) #voyage #dest{font-size:11px}
+ #hud #voyage #clock{font-size:13px}
+ #hud #clue{font-size:14px}
+}
+@media(orientation:portrait) and (max-width:353px){
+ #hud.teamPlay:has(#quick [data-do=light]:not([hidden])){--dial:38px}
+ #hud.teamPlay #quick{gap:2px;right:max(6px,env(safe-area-inset-right))}
+ #hud.teamPlay #status,#hud.teamPlay #clue{left:max(7px,env(safe-area-inset-left))}
+ #hud #status{width:146px;padding-inline:3px 5px}
+ #who:has(.cash) .heroName small{font-size:11px;letter-spacing:0}
+ #who .loot b{gap:2px}
+ #who .loot svg{width:13px}
+ #status:has(#crewTask:not([hidden])) #deck,#crewTask{font-size:11px;letter-spacing:0}
+ #hud #prompt{font-size:16px}
+}
+@media(orientation:portrait) and (max-height:700px){
+ #hud,#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{
+  --head:54px;--top:max(8px,env(safe-area-inset-top));--col:min(175px,50vw - 14px);
+  --notice:calc(var(--top) + 164px)
+ }
+ #hud #status{gap:2px;max-width:calc(50vw - var(--left))}
+ #hud:has(#who svg) #voyage,#hud:has(#quick [data-do=light]:not([hidden])) #voyage{
+  left:auto;right:var(--right);top:calc(var(--top) + var(--dial) + 6px);
+  width:var(--col);gap:4px;padding-inline:3px;justify-content:center
+ }
+ #hud #clue,#hud:has(#sonar:not([hidden])) #clue{
+  top:calc(var(--top) + var(--head) + 4px);max-width:var(--col);min-height:36px;padding:0 6px;column-gap:3px;font-size:13px
+ }
+ #hud #clue[aria-expanded=true][data-do=storyGuide]{min-width:var(--col);max-width:var(--col)}
+ #clueText{padding-block:4px}
+ #hud #clue small,#clueRoute{font-size:12px}
+ #clueRoute{padding-top:4px}
+ #hud #clue small{padding-bottom:5px}
+ #hud #sonar{top:calc(var(--top) + var(--dial) + 39px)}
+ #hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{font-size:15px;padding:4px 7px}
+ #hud:not([hidden])~#teamVote:not([hidden])~#snack{top:calc(var(--notice) + 59px)}
+ #voiceText{font-size:15px;padding:5px 9px}
+}
+@media(orientation:portrait) and (max-height:609px){
+ #hud{--sz:50px}
+ #hud #prompt{bottom:calc(var(--bottom) + 3vh + var(--sz)*2.54)}
+ #voiceText{bottom:calc(var(--bottom) + 3vh + var(--sz)*2.54 + 48px);font-size:14px;padding:3px 7px}
+ #hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{font-size:14px;padding:2px 6px}
+ #hud:not([hidden])~#teamVote:not([hidden])~#snack{top:calc(var(--notice) + 54px)}
+}
+@media(orientation:portrait) and (max-height:539px){
+ #hud,#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{
+  --sz:48px;--stick:98px;--bottom:max(10px,env(safe-area-inset-bottom));--radar:88px;--notice:calc(var(--top) + 147px)
+ }
+ #clueRoute{padding-top:2px;line-height:1}
+ #clueText{padding-block:2px}
+ #hud #clue small{padding-bottom:3px;line-height:1.08}
+}
+@media(orientation:portrait) and (max-height:479px){
+ #hud #buttons{bottom:var(--bottom)}
+ #hud #prompt{bottom:calc(var(--bottom) + var(--sz)*2.50)}
+ #voiceText{bottom:calc(var(--bottom) + var(--sz)*2.5 + 46px);line-height:1.06}
+}
+/* Sotto i 320 px il telefono e la pausa restano nei due angoli del
+   gruppo, con torcia e segnalazione su una seconda fila. */
+@media(orientation:portrait) and (max-width:319px){
+ #hud,#hud:not([hidden])~#snack,body:not(.waitingForTeam) #hud:not([hidden])~#teamVote{
+  --sz:50px;--stick:100px;--radar:90px;--notice:calc(var(--top) + 206px)
+ }
+ #hud #status{max-width:146px}
+ #hud #quick,#hud.teamPlay #quick{--dial:40px;display:grid;grid-template-columns:40px 40px;gap:4px}
+ #quick [data-do=phone]{grid-area:1/1}
+ #quick [data-do=pause]{grid-area:1/2}
+ #hud:has(#who svg) #voyage,#hud:has(#quick [data-do=light]:not([hidden])) #voyage{
+  left:var(--left);right:auto;top:calc(var(--top) + var(--head) + 2px);width:146px
+ }
+ #hud #sonar,#hud #clue,#hud:has(#sonar:not([hidden])) #clue{top:calc(var(--top) + 94px)}
+ #hud #clue,#hud:has(#sonar:not([hidden])) #clue,#hud #clue[aria-expanded=true][data-do=storyGuide]{max-width:calc(100vw - var(--left) - var(--right) - var(--radar) - 10px)}
+}
+@media(orientation:landscape) and (max-width:705px),(orientation:portrait) and (max-height:539px){
+ #buttons .power{gap:0}
+ #buttons .power svg{width:21px;height:21px}
+ #buttons .power small{font-size:11px}
+}
+#passage{pointer-events:none;position:fixed;inset:0;background:#081727;opacity:0}
+#hud:before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#e044220c 74%,#f53010ae 115%);opacity:var(--warning,0);transition:opacity .16s}
+#hud.sheltered:before{opacity:1;background:linear-gradient(to bottom,#031222e6 0%,#05102044 21%,#0310210d 38%,#0310210d 62%,#05102044 79%,#031222e6 100%)}
+#warningArc{position:absolute;left:50%;top:50%;width:41vmin;height:41vmin;pointer-events:none}
+#warningArc span{display:block;width:48%;height:13%;position:absolute;top:-3%;left:26%;background:linear-gradient(180deg,#ffdea4,#ff5d38 42%,#c3181200);clip-path:polygon(0 72%,35% 20%,45% 17%,50% 0,55% 17%,65% 20%,100% 72%,60% 48%,50% 77%,40% 48%);filter:drop-shadow(0 1px 3px #8e0a03)}
+@media(prefers-reduced-motion:reduce){
+ #hud #joy b,#hud #buttons button svg,#hud #quick button svg,#hud:before,#status .heat span{transition:none}
+}
+.signals{display:flex;gap:4px;margin-bottom:8px}
+.signals button{min-height:36px;font-size:14px;letter-spacing:.015em;background:#092038c9;padding:0 6px;flex:1}
+.signals button:last-child{color:#ff9665}
+@media(orientation:landscape) and (max-height:520px){
+ .panel.phone .signals{grid-column:1/-1;margin:7px 0 0}
+ .panel.phone:has(.signals) .apps,.panel.phone:has([data-do=depart]) .apps{grid-column:2;grid-row:1/4}
+ .panel.phone [data-do=depart]{grid-row:4}
+ .panel.phone .apps{min-height:186px}
+}

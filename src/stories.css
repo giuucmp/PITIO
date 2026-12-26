@@ -1,0 +1,143 @@
+.panel.stThreads,.panel.stOpen{border:1px solid #536a7b;border-top:4px solid var(--aqua);padding:19px;border-radius:4px 4px 16px 16px;width:min(450px,100%);background:linear-gradient(170deg,#193951f7,#081528f7 65%);font-family:var(--cond)}
+.stHeading>span,.stSender,.stFoot,.stReceipt,.stObjective,.stBadge,.stIdentity,.stRush{display:flex;align-items:center}
+.stHeading>span{font-size:15px;letter-spacing:.08em;text-transform:uppercase;gap:7px;font-weight:700;color:var(--aqua)}
+.panel .stHeading h2{margin-bottom:13px;font-size:clamp(28px,6vw,36px)}
+.stIndex{display:grid;grid-template-columns:1fr;gap:8px;clear:both}
+.stIndex button.stThread{display:grid;grid-template-columns:60px 1fr;grid-template-rows:auto auto 1fr;column-gap:13px;row-gap:1px;align-items:start;position:relative;
+ text-align:left;padding:11px 12px 12px 10px;text-transform:none;
+ border-radius:4px 11px 11px 4px;border-left:3px solid var(--ink);background:#193149;box-shadow:0 2px 6px #03122544}
+.stIndex button.following{background:linear-gradient(100deg,#14544e,#1b3c58);box-shadow:inset 0 0 0 1px #69e1bd87}
+.stIndex button.stThread:hover{background:#26435a}
+.stFace{width:63px;height:66px;display:grid;place-items:end center;
+ background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px),var(--ink);overflow:hidden;
+ box-shadow:inset 0 0 0 2px #0b1c2640;clip-path:polygon(0 0,100% 0,100% 85%,84% 100%,0 100%)}
+.stFace img{width:100%;height:100%;object-fit:cover;align-self:end}
+.stThread .stFace{grid-column:1;grid-row:1/4;align-self:center}
+.stThread .stSender{grid-column:2;grid-row:1;justify-content:space-between;font-size:14px;line-height:1.04}
+.stSender{color:var(--ink);text-transform:uppercase;font:700 15px/1.2 var(--cond);letter-spacing:.04em}
+.stSender small{color:#c3d6e0;font-size:12px;letter-spacing:.03em}
+.following .stSender small{color:#90f4c5}
+.stThread>b{grid-column:2;grid-row:2;font:400 20px/1.37 var(--display);letter-spacing:0;text-transform:uppercase;color:var(--cream)}
+.stThread .stPreview{grid-row:3;grid-column:2;font:500 14px/1.18 Barlow;letter-spacing:0;color:#e3edf3}
+.stStamp{position:absolute;left:55px;top:calc(50% + 13px);padding:4px;background:#0b1c30;color:var(--ink);border:1px solid currentColor;border-radius:50%}
+.stFoot{font:500 14px/1.23 Barlow;color:#cbdbe2;gap:9px;margin-top:12px}
+.stFoot svg{color:#7ed1cc}
+.stOpen .x,.stThreads .x{margin:-5px -5px 0 0}
+.stIdentity{gap:11px;margin-right:35px}
+.stIdentity .stFace{width:55px;height:56px;flex-shrink:0}
+.panel .stIdentity h2{font-size:clamp(23px,6vw,32px);line-height:1.25;margin:1px 0 0}
+.stProgress{display:flex;gap:4px;align-items:center;height:16px;margin:6px 0 9px;color:var(--ink)}
+.stProgress i{display:block;flex:1;background:#0d1926;height:5px;border-radius:4px}
+.stProgress i.past{background:var(--ink)}
+.stProgress i.present{background:#feffe8}
+.stReceipt{gap:5px;color:#cfe5ea;font:600 15px/1.14 var(--cond);margin:0 0 9px}
+.stReceipt svg{color:var(--aqua)}
+.panel p.stSpeech{border-radius:1px 14px 14px 14px;background:#243f59;border:1px solid #6088aa48;position:relative;color:#fff4db;box-shadow:0 4px 6px #030e201c;padding:14px 16px;margin:5px 0 10px 8px;font:500 17px/1.35 Barlow}
+p.stSpeech::before{content:'';position:absolute;left:-9px;top:-1px;width:9px;height:11px;background:#243f59;clip-path:polygon(100% 0,0 0,100% 100%)}
+.stBadge,.stObjective{gap:10px;font:600 16px/1.2 var(--cond);padding:10px 5px}
+.stBadge span,.stObjective span{display:block;color:#def3f8}
+.stObjective{color:var(--ink);margin-bottom:8px}
+.stBadge{padding:10px 12px;background:#ffffff0b;border-radius:7px;color:var(--ink)}
+.stBadge b,.stObjective b{font:700 18px/1.2 var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.panel .stGo .yes{background:var(--ink);justify-content:center}
+.stGo .stStop{width:100%;color:#e1edf6}
+.stRush{font:600 15px/1.2 var(--cond);gap:5px;color:#ffdd81;margin:5px 2px 10px}
+
+@media (orientation:landscape) and (max-height:640px),(min-width:800px){
+ .panel.stThreads,.panel.stOpen{width:min(738px,100%);padding:16px 18px}
+ .stIndex{grid-template-columns:1fr 1fr}
+ .stHeading{display:flex;gap:16px;flex-direction:row-reverse;align-items:baseline;justify-content:flex-end;margin-bottom:12px}
+ .panel .stHeading h2{margin:0;font-size:30px}
+ .stIndex button.stThread{grid-template-columns:53px 1fr;padding:9px 10px 11px}
+ .stThread .stFace{width:54px;height:61px}
+ .stStamp{left:47px}
+ .stSplit{display:grid;grid-template-columns:1.17fr 1fr;gap:16px;align-items:start}
+ .stGo{align-self:center}
+ .stObjective{margin:0;padding:4px 5px}
+ .stIdentity .stFace{width:47px;height:50px}
+ .panel .stIdentity h2{font-size:27px}
+ .panel p.stSpeech{font-size:16px}
+}
+@media (orientation:landscape) and (max-height:367px), (orientation:landscape) and (max-width:678px){
+ .panel.stThreads,.panel.stOpen{padding:9px 12px}
+ .stFoot{font:600 14px/1.1 var(--cond);margin-top:7px}
+ .stHeading{margin:3px 0 9px}
+ .panel .stHeading h2{font-size:23px}
+ .stIndex button.stThread{grid-template-columns:42px 1fr;gap:0 7px;padding:7px}
+ .stThread .stFace{width:42px;height:52px}
+ .stThread .stSender{font-size:13px}
+ .stThread .stPreview{font:600 14px/1.09 var(--cond)}
+ .stThread>b{font-size:17px}
+ .stStamp{left:32px;top:calc(50% + 11px);padding:2px}
+ .stStamp svg{width:14px;height:14px}
+ .panel p.stSpeech{font-size:15px;padding:7px 10px;line-height:1.2}
+ .stBadge b,.stObjective b{font-size:16px}
+ .stBadge,.stObjective{font-size:14px}
+ .stIdentity .stFace{width:44px;height:46px}
+ .panel .stIdentity h2{font-size:22px}
+ .stProgress{margin:4px 0 6px}
+ .stSplit{gap:8px}
+ .stGo .stStop{min-height:36px;font-size:16px}
+ .panel .stGo .yes{min-height:40px;font-size:18px}
+}
+@media (orientation:portrait) and (max-width:375px),(orientation:portrait) and (max-height:700px){
+ .panel.stThreads,.panel.stOpen{padding:12px}
+ .stIndex button.stThread{padding:7px;grid-template-columns:48px 1fr;column-gap:9px}
+ .stThread .stFace{width:48px;height:55px}
+ .stStamp{left:36px}
+ .stThread .stSender small{font-size:11px}
+ .stThread>b{font-size:17px}
+ .stThread .stPreview{font:600 15px/1.1 var(--cond)}
+ .stFoot{margin-top:8px;font-size:13px}
+ .stIdentity .stFace{width:46px;height:47px}
+ .stSender{font-size:13px}
+ .panel p.stSpeech{font-size:16px}
+}
+
+
+/* Indicatore del vocale. Il riempimento segue l'orologio reale di Web Audio. */
+.stOpen p.stSpeech{display:flow-root}
+.stOpen .stSpeech button.voiceNote{
+ position:relative;display:grid;place-items:center;float:left;isolation:isolate;
+ min-height:44px;width:44px;height:44px;margin:0 10px 3px -4px;padding:0;
+ background:conic-gradient(var(--ink) var(--progress,0%),#8fbad057 0);
+ border-radius:50%;color:var(--ink)
+}
+.voiceNote::before{content:'';position:absolute;inset:3px;z-index:-1;background:#0d243b;border-radius:50%}
+.voiceNote>svg{display:none}
+.voiceNote:not(.silent)[aria-pressed=false]>svg:first-of-type,
+.voiceNote:not(.silent)[aria-pressed=true]>svg:nth-of-type(2),
+.voiceNote.silent>svg:last-of-type{display:block}
+.voiceNote[aria-pressed=true]::before{background:#102039}
+.voiceNote.silent{opacity:.74}
+@media (max-width:375px),(orientation:landscape) and (max-height:370px){
+ .stOpen .stSpeech button.voiceNote{min-height:40px;height:40px;width:40px;margin:0 8px 0 -3px}
+}
+
+/* Telefono con barra del browser visibile. La battuta rimane integra. */
+@media (orientation:portrait) and (max-height:530px),(orientation:landscape) and (max-height:290px){
+ #overlay .panel.stOpen{padding:9px 11px}
+ .stOpen .stIdentity .stFace{width:37px;height:40px}
+ .stOpen .stIdentity h2{font-size:21px}
+ .stOpen .stProgress{height:9px;margin:5px 0}
+ .stOpen .stReceipt{margin:0 0 4px;font-size:13px}
+ .stOpen .stReceipt svg{width:12px;height:12px}
+ .panel.stOpen p.stSpeech{margin:3px 0 5px 5px;padding:7px 10px;font:600 16px/1.1 var(--cond)}
+ .stOpen .stObjective,.stOpen .stBadge{margin-bottom:0;padding:5px 6px;font-size:14px;line-height:1.04}
+ .stOpen .stObjective b,.stOpen .stBadge b{font-size:15px;letter-spacing:0}
+ .stOpen .stBadge svg{width:18px}
+ .panel.stOpen .stGo .yes{margin:6px 0 0;min-height:40px;font-size:17px}
+ .stOpen button.stStop{min-height:35px;font-size:15px;padding:2px}
+ .stOpen .stRush{margin:2px 0}
+}
+@media (orientation:landscape) and (max-height:290px){
+ #overlay .panel.stOpen{padding:7px 10px}
+ .stOpen .stIdentity .stFace{width:33px;height:33px}
+ .stOpen .stSender{font-size:12px}
+ .stOpen .stIdentity h2{font-size:19px}
+ .stOpen .stReceipt{display:none}
+ .stOpen .stObjective{padding:1px 5px}
+ .stOpen .stProgress{margin:4px 0;height:6px}
+ .panel.stOpen p.stSpeech{font-size:15px}
+}
+

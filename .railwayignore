@@ -1,0 +1,13 @@
+/.git/
+/.railway/
+/node_modules/
+/dist/
+/art/
+/tests/
+/output/
+/coverage/
+/.playwright-cli/
+.env*
+*.log
+*.blend*
+.DS_Store
